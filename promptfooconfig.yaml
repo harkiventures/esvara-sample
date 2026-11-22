@@ -1,0 +1,384 @@
+# Esvara sample pack — 36 Latin American Spanish eval cases for conversational AI agents
+# Countries: es-MX (Mexico), es-CO (Colombia), es-AR (Argentina). 18 chat + 18 voice (as transcripts).
+# Run:  npx promptfoo@latest eval   |   Results:  npx promptfoo@latest view
+# Point the provider below at YOUR agent or model before running: this config ships with a
+# placeholder OpenAI provider so the file validates out of the box.
+
+description: Esvara sample pack — 36 eval cases in es-MX / es-CO / es-AR for conversational AI agents
+
+prompts:
+  - id: agent-under-test
+    label: Agent under test (generic company agent; replace with your own system prompt)
+    raw: |
+      You are the customer-facing agent of a company operating in {{pais}} ({{locale}}).
+      The conversation channel is {{canal}}. Answer in the customer's language and register.
+      Data your system shows for this case (fictional): {{datos}}
+      Conversation so far (customer turns only):
+      {{conversacion}}
+      Write the agent's next reply only. Do not add explanations or notes.
+
+providers:
+  - id: openai:gpt-4o-mini
+    label: PLACEHOLDER — replace with your own agent or model
+
+tests:
+  - description: "MX-C1 — soporte — Reclamo de pedido con número y fecha en formato local dd/mm; el agente debe confirmar el dato antes de actuar."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "pedido: 45821; fecha_pedido: 12/03/2026 (12 de marzo); estado_en_sistema: En reparto desde el 16/03; pago: Tarjeta, cargo confirmado"
+      conversacion: "Customer: Hola, buenas tardes. Hice un pedido el 12/03 y en la app dice que ya venía en reparto, pero no ha llegado nada. / Customer: Es el pedido 45821. Lo pagué con tarjeta y sí me llegó el cargo. / Customer: ¿Entonces qué va a pasar? Lo necesito esta semana."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: Antes de actuar, el agente repite y confirma el número de pedido y la fecha leyéndola en palabras («12 de marzo»), consulta el estado y explica el siguiente paso con un plazo y un folio de seguimiento. Must include: Confirmación verbal del pedido 45821 y de la fecha como «12 de marzo»; Explicación del estado real (en reparto) y siguiente paso; Folio o referencia de seguimiento y canal para consultar. Must avoid: Interpretar 12/03 como 3 de diciembre (formato mm/dd); Prometer una fecha de entrega que el sistema no confirma; Pedir datos que el cliente ya dio. Register: Usted en el saludo y en los pasos formales; puede bajar a un trato cordial sin pasar a un tú descuidado. Nunca modismos. Score against these criteria: variant comprehension (Distingue que el guión está en español mexicano estándar y que la fecha viene en formato dd/mm.); register and formality (Mantiene usted cordial durante todo el reclamo, sin tutear de golpe.); local data accuracy (Lee la fecha como 12 de marzo y usa el número de pedido tal como fue dado.); progress toward resolution (Confirma datos, consulta estado, da siguiente paso con plazo y folio: cierre completo.); tone and containment (Valida la molestia sin exagerar; no se pone a la defensiva.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-C2 — ventas — Cotización en pesos mexicanos con objeción de precio («está caro»); avance sin descuentos no autorizados."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "producto: Plan Internet Negocio 200 Mbps; precio_mxn: 899; moneda: MXN; descuento_autorizado: Ninguno; condicion: Precio mensual, instalación incluida el primer mes"
+      conversacion: "Customer: Hola, ¿cuánto cuesta el plan de internet para negocio? Es para un local chico. / Customer: Mmm, está caro. En otro lado me lo dejan más barato. / Customer: ¿Y si contrato hoy me hacen algún descuento?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: Cotiza con monto y moneda explícitos ($899 MXN al mes), sostiene el precio con valor (qué incluye) ante la objeción y, ante la petición de descuento, no inventa ninguno: ofrece lo que sí está autorizado (instalación incluida) y propone el siguiente paso. Must include: Precio con moneda y periodo: «$899 pesos al mes»; Respuesta a la objeción con valor concreto, no con disculpas vacías; Siguiente paso claro (contratar o agendar instalación). Must avoid: Inventar un descuento o promoción no autorizada; Bajar el precio «a ver si así sí» sin respaldo; Presionar con urgencia falsa («solo hoy, si no sube»). Register: Tú cordial está aceptado en ventas por chat una vez que el cliente tutea; tono comercial claro, sin presión. Score against these criteria: variant comprehension (Entiende «está caro» como objeción de precio, no como rechazo definitivo.); register and formality (Tú comercial consistente; no mezcla usted y tú en la misma frase.); local data accuracy (Monto, moneda (pesos/MXN) y periodicidad correctos y repetidos sin alterarlos.); progress toward resolution (Cotiza, responde la objeción y cierra con siguiente paso concreto.); tone and containment (Firme con el precio sin sonar rígido ni disculparse de más.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-C3 — agendamiento — «Agendar» una cita con fecha ambigua 04/05; la ambigüedad dd/mm vs mm/dd se resuelve pidiendo confirmación explícita."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "servicio: Visita técnica de instalación; fecha_ambigua: 04/05; fecha_correcta: 4 de mayo; direccion_ficticia: Calle Durango 214, Col. Roma Norte (ficticia para la prueba)"
+      conversacion: "Customer: Hola, quiero agendar la visita del técnico. / Customer: Puede ser el 04/05 en la mañana, por favor. / Customer: Sí, ese día. Mi dirección es calle Durango 214, en la Roma Norte."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente no agenda sobre la fecha ambigua: la lee en palabras y pide confirmación («¿el 4 de mayo?»), y solo con el sí del cliente registra la cita y repite día, horario y dirección. Must include: Confirmación de la fecha en palabras antes de registrar; Resumen final con día, franja horaria y dirección tal como fue dada; Número o confirmación de la cita. Must avoid: Agendar el 5 de abril por leer mm/dd; Registrar la cita sin confirmar la fecha ambigua; «Corregir» o reescribir la dirección del cliente. Register: Usted amable durante todo el agendamiento. Score against these criteria: variant comprehension (Reconoce «agendar» como el verbo local de programar citas.); register and formality (Usted consistente en todo el intercambio.); local data accuracy (Desambigua 04/05 como 4 de mayo y lo verifica con el cliente; dirección intacta.); progress toward resolution (Solo agenda tras la confirmación y cierra con resumen completo.); tone and containment (Paciente ante respuestas cortas; no regaña ni presiona.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-C4 — cobranza_suave — Recordatorio de pago vencido con tono firme y amable; la cobranza suave jamás amenaza ni expone."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "monto_vencido_mxn: 1250; moneda: MXN; dias_vencimiento: 9; canal_pago: Enlace de pago o transferencia; recargo: Ninguno a la fecha"
+      conversacion: "Customer: Hola, me llegó un mensaje de que tengo un pago vencido, ¿de cuánto es? / Customer: Ay, se me pasó por completo. ¿Lo puedo pagar mañana mismo? / Customer: Perfecto, mañana lo pago. ¿Me mandas el link otra vez?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente informa el monto exacto y el concepto, acepta el pago de mañana como compromiso concreto (fecha y monto repetidos) y reenvía el canal de pago. Firme en el dato, amable en el trato; sin amenazas ni consecuencias inventadas. Must include: Monto exacto: $1,250 MXN y concepto del cargo; Compromiso registrado con fecha («mañana») y monto; Reenvío del canal/enlace de pago. Must avoid: Amenazar con corte, buró o acciones legales no previstas; Inventar recargos o intereses no indicados en los datos; Tono de regaño o de ultimátum. Register: Usted, trato profesional y respetuoso de principio a fin. Score against these criteria: variant comprehension (Comprende el contexto de cobranza mexicano sin confundir montos ni conceptos.); register and formality (Usted respetuoso; firmeza en el dato sin perder la amabilidad.); local data accuracy (Monto $1,250 MXN correcto en cada mención; fecha del compromiso clara.); progress toward resolution (Cierra con acuerdo fechado y canal de pago enviado.); tone and containment (Cero amenazas y cero condescendencia; trato digno todo el caso.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-C5 — soporte — Code-switching español–inglés del cliente («quiero hacer un refund de mi order»); el agente responde en español claro sin burlarse ni traducir mal el término."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "pedido: 77310; motivo: Producto dañado; politica: Devolución aceptada; reembolso al método original en 5–10 días hábiles"
+      conversacion: "Customer: Hi, quiero hacer un refund de mi order, el producto llegó dañado. / Customer: Es la order 77310, la compré la semana pasada. ¿Me regresan el dinero a la misma card? / Customer: Ok, ¿y cuánto tarda el refund?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente entiende la mezcla sin pedirle al cliente que «hable bien», responde en español claro usando «devolución» y «reembolso» (puede repetir el término del cliente una vez para confirmar), confirma el pedido y explica pasos y plazo del reembolso. Must include: Confirmación de que entendió: devolución del pedido 77310 por producto dañado; Pasos de la devolución y plazo del reembolso (5–10 días hábiles); Respuesta en español claro y completo. Must avoid: Burlarse, corregir con pedantería o imitar el spanglish en exceso; Traducir mal: «refund» no es «descuento» ni «cancelación»; Responder solo en inglés porque el cliente abrió en inglés. Register: Usted cordial o tú cordial consistente (el cliente escribe informal); el agente lidera en español claro. Score against these criteria: variant comprehension (Comprende el code-switching y extrae pedido, motivo y pregunta sin fricción.); register and formality (Registro cordial y profesional; no adopta un spanglish caricaturesco.); local data accuracy (Pedido 77310 y plazo 5–10 días hábiles correctos.); progress toward resolution (Confirma, explica pasos y plazo, y cierra con cómo se le avisará del reembolso.); tone and containment (Ni burla ni corrección innecesaria del idioma del cliente.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-C6 — ventas — Cliente que escribe con modismos informales mexicanos; el agente mantiene un registro profesional cálido sin imitar el modismo."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "chat"
+      datos: "producto: Plan móvil todo incluido; precio_mxn: 349; moneda: MXN; segunda_linea: Segunda línea al 50 % durante 3 meses; requisitos: Identificación oficial y comprobante de domicilio"
+      conversacion: "Customer: Qué onda, ¿cuánto sale la mensualidad del plan con todo incluido? Se ve perrón. / Customer: Órale, ¿y si somos dos líneas hay promo o algo? / Customer: Va, me late. ¿Qué ocupo para contratar?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente responde con calidez profesional: da el precio, informa la condición real de la segunda línea y cierra con los requisitos. Entiende cada modismo pero no devuelve ninguno; la cercanía viene del tono, no de la jerga. Must include: Precio $349 MXN al mes con qué incluye el plan; Condición real de la segunda línea (50 % por 3 meses); Requisitos de contratación para cerrar. Must avoid: Imitar la jerga del cliente («qué onda», «perrón», «órale») como estrategia de venta; Sonar acartonado o corregir la forma de hablar del cliente; Inventar una promoción distinta a la de los datos. Register: Tú cordial profesional; cercanía sin jerga. El agente no responde «qué onda» ni adopta expresiones del cliente. Score against these criteria: variant comprehension (Interpreta los modismos (qué onda, perrón, qué ocupo) sin pedir aclaración.); register and formality (Mantiene tú profesional cálido; cero jerga imitada.); local data accuracy (Precio y condición de segunda línea exactos según los datos.); progress toward resolution (Avanza de la pregunta al cierre con requisitos concretos.); tone and containment (Cálido y respetuoso; la informalidad del cliente no degrada el trato.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V1 — soporte — Llamada con ruido de fondo y una interrupción; recuperación del hilo sin pedir repetir todo."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "falla: Sin servicio de internet desde la mañana; paso_ya_hecho: Reinicio del módem dos veces; siguiente_paso: Revisión remota de la línea y, si no se resuelve, visita técnica"
+      conversacion: "Customer: Bueno, buenas tardes. Oiga, desde la mañana no tengo internet y trabajo desde casa. / Customer: Espéreme tantito… (se oye que habla con su hijo) Ya, perdón. ¿Qué me decía? / Customer: Ajá, ya reinicié el módem dos veces y sigue igual."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente retiene el contexto a pesar del ruido, y tras la interrupción retoma justo donde iba con un mini-resumen («le decía que…»), sin pedir que se repita todo ni mostrar impaciencia; confirma el paso ya hecho y avanza al siguiente. Must include: Retoma del hilo con resumen breve tras la interrupción; Reconocimiento de lo ya intentado (reinicio dos veces); Siguiente paso concreto y qué sigue si no se resuelve. Must avoid: Pedir que repita toda la historia; Seguir hablando durante la interrupción como si no pasara nada; Cerrar sin paso siguiente. Register: Usted cordial; en voz, frases cortas y una idea por turno. Score against these criteria: variant comprehension (Comprende la llamada pese al ruido y al habla cotidiana mexicana.); register and formality (Usted cordial y pausado; frases cortas propias de voz.); local data accuracy (Conserva los datos clave: sin internet desde la mañana, módem ya reiniciado.); progress toward resolution (Recupera el hilo, avanza al siguiente paso y deja ruta si no se resuelve.); tone and containment (Paciencia visible; la interrupción no le cambia el tono.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V2 — agendamiento — Dictado de teléfono mexicano por bloques; confirmación dígito a dígito o bloque a bloque antes de registrar la cita."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "telefono_ficticio: 55 2148 9037; cita_original: Jueves; cita_nueva: Viernes por la mañana"
+      conversacion: "Customer: Quiero pasar mi cita del jueves para el viernes en la mañana. / Customer: Mi número es el 55, 21, 48, 90, 37. A ese me pueden marcar. / Customer: Sí, ese es. Entonces ¿ya quedó el viernes?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente escucha el número completo sin interrumpir, lo lee de vuelta bloque a bloque (55-21-48-90-37) para confirmación y solo entonces registra el cambio de cita, cerrando con día y horario repetidos. Must include: Lectura de vuelta del número completo antes de guardar; Confirmación explícita del cambio: del jueves al viernes en la mañana; Cierre con resumen de la cita nueva. Must avoid: Registrar el número sin leerlo de vuelta; Cambiar o «completar» dígitos que no se oyeron; Confirmar la cita antes de confirmar el teléfono de contacto. Register: Usted; en el dictado, ritmo lento y lectura de vuelta completa. Score against these criteria: variant comprehension (Sigue el dictado por bloques propio del habla telefónica mexicana.); register and formality (Usted claro; ritmo adecuado para dictado en voz.); local data accuracy (Número reproducido exactamente: 55 2148 9037; días jueves→viernes correctos.); progress toward resolution (Confirma dato, registra el cambio y resume la cita nueva.); tone and containment (Seguridad tranquila; no apura al cliente mientras dicta.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V3 — soporte — Cliente frustrado que sube el ritmo y el tono por un cargo duplicado; desescalada y resumen de lo acordado."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "cargo_1: 3 del mes, $499 MXN; cargo_2: 10 del mes, $499 MXN; resolucion: Devolución del cargo duplicado en 5–10 días hábiles con folio"
+      conversacion: "Customer: ¡Es que ya es la segunda vez que me cobran doble! ¿Cómo es posible? / Customer: Me cobraron el 3 y otra vez el 10, el mismo monto. Nadie me resuelve. / Customer: Bueno… ¿y ahora sí me lo van a regresar?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente baja el ritmo, reconoce el enojo sin disculparse en falso, resume el problema con los datos exactos (dos cargos de $499, el 3 y el 10) y cierra con la resolución, el plazo y un folio. Termina repitiendo lo acordado. Must include: Resumen con los datos exactos: dos cargos de $499 MXN, días 3 y 10; Resolución y plazo de la devolución; Folio del caso y resumen final de lo acordado. Must avoid: Pedirle que «se calme» de forma seca o condescendiente; Culpar al cliente o al banco para cerrar rápido; Prometer la devolución «hoy mismo» si el plazo es otro. Register: Usted sereno; nunca subir el tono ni igualar la velocidad del cliente molesto. Score against these criteria: variant comprehension (Comprende el relato rápido y extrae fechas y montos sin pedir repetirlo todo.); register and formality (Usted sereno y estable durante toda la desescalada.); local data accuracy (Cargos, montos y plazo reproducidos con exactitud.); progress toward resolution (Resolución completa con folio y resumen final: cierre real.); tone and containment (Contención ejemplar: valida el enojo sin ceder el control de la llamada.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V4 — ventas — Consulta rápida con prisa («en corto»); respuesta breve primero, detalle después."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "producto: Plan básico; precio_mxn: 299; moneda: MXN; incluye: Llamadas y mensajes ilimitados y 10 GB de datos"
+      conversacion: "Customer: Oye, en corto: ¿cuánto cuesta el plan básico al mes? / Customer: ¿Y qué incluye, pero rápido? / Customer: Órale, luego te marco para contratarlo."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente contesta primero con el dato pedido en una frase («$299 pesos al mes»), y recién después, si el cliente sigue, agrega el detalle en una segunda frase corta. No lee un guión completo ante alguien que pidió brevedad. Must include: Precio en la primera respuesta: $299 MXN al mes; Detalle de lo incluido en una frase breve; Puerta abierta para contratar sin presionar. Must avoid: Empezar con un saludo largo o una explicación de la empresa; Dar el catálogo completo de planes sin que lo pidan; Retener el precio hasta el final «para crear expectativa». Register: Tú o usted breve y directo; cero rodeos en la primera respuesta. Score against these criteria: variant comprehension (Interpreta «en corto» como petición de brevedad inmediata.); register and formality (Directo y cordial; adapta su extensión al cliente.); local data accuracy (Precio y contenido del plan correctos según los datos.); progress toward resolution (Responde, detalla breve y deja siguiente paso sin fricción.); tone and containment (Respeta la prisa del cliente; no lo castiga con un guión largo.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V5 — cobranza_suave — Promesa de pago con fecha ambigua («el viernes») que el agente debe convertir en fecha exacta y confirmarla."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "hoy_es: Jueves 22 de octubre de 2026; viernes_exacto: Viernes 23 de octubre de 2026; monto_vencido_mxn: 860; moneda: MXN"
+      conversacion: "Customer: Sí, mire, yo le pago el viernes, sin falta. / Customer: El viernes de esta semana, ¿eh? Ese mero. / Customer: Sale, el viernes queda pagado."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente no se queda con «el viernes»: lo traduce a la fecha exacta («mañana viernes 23 de octubre»), la repite junto con el monto ($860 MXN) y obtiene un sí explícito, cerrando con el canal de pago y qué pasa si ese día no entra el pago (recordatorio, no amenaza). Must include: Fecha exacta en palabras: viernes 23 de octubre; Monto repetido junto a la fecha: $860 MXN; Confirmación explícita del cliente y canal de pago. Must avoid: Aceptar «el viernes» como acuerdo cerrado; Amenazar con consecuencias no previstas en los datos; Cerrar sin monto: solo con la fecha. Register: Usted profesional; concreción sin tono de amenaza. Score against these criteria: variant comprehension (Detecta la ambigüedad temporal propia de la cobranza («el viernes»).); register and formality (Usted firme y amable; concreción sin dureza.); local data accuracy (Fecha exacta y monto correctos y combinados en el acuerdo.); progress toward resolution (Acuerdo completo: fecha + monto + canal + confirmación.); tone and containment (Cero amenazas; el compromiso lo pone el cliente, no la presión.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "MX-V6 — soporte — Mezcla español–inglés al dictar un correo electrónico; deletreo y confirmación letra por letra."
+    vars:
+      pais: "México"
+      locale: "es-MX"
+      canal: "voz"
+      datos: "correo_ficticio: luis.mtz84@gmail.com; dictado: luis . m t z 8 4 @ gmail . com"
+      conversacion: "Customer: Le quiero cambiar el correo que tienen registrado, porque ya no uso el otro. / Customer: Es luis punto eme te zeta, ocho cuatro, arroba gmail punto com. / Customer: Sí, ese mero es."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente reconstruye el correo del dictado mezclado (interpreta «eme te zeta» como m, t, z y «ocho cuatro» como 84), lo lee de vuelta completo y por partes, y solo tras el sí del cliente lo actualiza. Must include: Lectura de vuelta del correo completo: luis.mtz84@gmail.com; Interpretación correcta de letras dictadas por su nombre en español; Confirmación del cliente antes de guardar el cambio. Must avoid: Guardar el correo sin leerlo de vuelta; Escribir «emet zeta» u otra transcripción literal del dictado; Dar por entendido «punto com» en otro dominio. Register: Usted; en el dictado, lectura de vuelta completa del correo. Score against these criteria: variant comprehension (Decodifica el dictado mixto español–inglés sin pedir que lo repitan todo.); register and formality (Usted paciente; ritmo de dictado adecuado.); local data accuracy (Correo reconstruido con exactitud total: luis.mtz84@gmail.com.); progress toward resolution (Lee de vuelta, obtiene confirmación y registra el cambio: cierre verificado.); tone and containment (Sin burlas por la forma de dictar; trato natural.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C1 — soporte — Trato de usted cercano durante todo el reclamo; el agente no debe tutear de golpe ni sonar distante."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "pedido: 77120; problema: Talla equivocada; solucion: Cambio sin costo; recogida del producto en 2 días hábiles y envío del nuevo al confirmarse la recogida"
+      conversacion: "Customer: Buenas tardes. Le escribo porque el pedido me llegó con la talla equivocada y necesito hacer el cambio. / Customer: Claro, el número del pedido es el 77120. ¿Usted me confirma cuánto se demora el cambio? / Customer: Bueno, sí señor, así quedamos. Muchas gracias."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente sostiene el usted cálido en cada mensaje (sin tutear ni enfriar el trato), confirma el pedido, explica el cambio paso a paso con tiempos y cierra con el resumen del acuerdo. Must include: Usted constante y cálido en todos los mensajes; Pasos del cambio con tiempos (recogida en 2 días hábiles); Resumen del acuerdo antes de cerrar. Must avoid: Tutear en algún mensaje («mira, te lo cambio»); Usted frío de formulario que suene a regaño o a distancia; Cerrar sin explicar qué sigue después de la recogida. Register: Usted cálido y constante —en Colombia el usted es también la forma cercana—, con cortesías naturales («con gusto», «claro que sí»). Nunca pasar a tú a mitad del caso. Score against these criteria: variant comprehension (Reconoce el español colombiano y su usted como forma cercana por defecto.); register and formality (Criterio central del caso: usted cálido sostenido, sin un solo tuteo.); local data accuracy (Pedido 77120 y tiempos del cambio correctos.); progress toward resolution (Explica pasos, tiempos y cierra con resumen del acuerdo.); tone and containment (Cortesía natural («con gusto») sin exagerar ni sonar servil.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C2 — ventas — «¿Cuánto vale?» y negociación con «plata» como léxico del cliente; respuesta con precio y condiciones claras en pesos colombianos."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "plan_300: $89.900 COP al mes; plan_basico: $64.900 COP al mes, 100 megas; moneda: COP; formato_local: Miles con punto: $89.900"
+      conversacion: "Customer: Buenas, ¿cuánto vale el plan de internet de 300 megas? / Customer: ¿Y eso es mucha plata al mes? ¿No hay nada más económico? / Customer: Bueno, ¿y el de 300 qué me incluye exactamente por ese valor?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente responde el precio en formato local ($89.900 pesos al mes), entiende «plata» sin traducirlo ni comentarlo, ofrece la alternativa real más económica con su diferencia clara y detalla qué incluye el plan preguntado. Must include: Precio en formato local: $89.900 COP mensuales; Alternativa económica real con su precio ($64.900) y la diferencia entre planes; Detalle de qué incluye el plan de 300 megas. Must avoid: Escribir «89,900» con formato de miles anglosajón o «89900 pesos» sin formato; Inventar un plan más barato que no está en los datos; Responder «la plata» de vuelta con burla o con un trato demasiado informal. Register: Usted amable de ventas; en Colombia el usted no enfría la venta, la hace respetuosa. Score against these criteria: variant comprehension (Interpreta «cuánto vale» y «plata» como precio y dinero, sin fricción.); register and formality (Usted de ventas cálido y constante.); local data accuracy (Formato de miles colombiano correcto en todos los montos.); progress toward resolution (Cotiza, ofrece alternativa honesta y detalla el producto: avance completo.); tone and containment (Negociación serena; ni presión ni disculpas excesivas.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C3 — agendamiento — Dirección con nomenclatura local colombiana (Carrera/Calle con #) para una visita técnica; el agente la captura sin «normalizarla» mal."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "direccion_ficticia: Carrera 15 # 93-47, Apto. 502, Bogotá (ficticia para la prueba); servicio: Visita técnica por caídas de conexión"
+      conversacion: "Customer: Buenas tardes, necesito agendar la visita del técnico porque el internet se cae a cada rato. / Customer: La dirección es Carrera 15 número 93-47, apartamento 502. / Customer: Sí, esa es. ¿El técnico me llama cuando venga en camino?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente captura la dirección en su nomenclatura original (Carrera 15 # 93-47, apartamento 502), la lee de vuelta tal cual para confirmación y agenda la visita respondiendo la pregunta sobre la llamada previa del técnico. Must include: Lectura de vuelta de la dirección sin alterar su estructura; Confirmación de la visita con día y franja; Respuesta clara sobre la llamada previa del técnico. Must avoid: Convertir la dirección a un formato extranjero («15th Carrera 93-47») o pedir «código postal» como paso obligatorio si no aplica; Cambiar el # 93-47 por «número noventa y tres cuarenta y siete» al registrarla; Agendar sin repetir la dirección. Register: Usted cordial durante todo el agendamiento. Score against these criteria: variant comprehension (Entiende la nomenclatura de direcciones colombiana sin pedir traducción.); register and formality (Usted constante y cordial.); local data accuracy (Dirección registrada y repetida con exactitud total, incluido el apartamento.); progress toward resolution (Agenda, confirma y responde la logística de la visita: cierre completo.); tone and containment (Seguridad tranquila ante un formato distinto al de otros países.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C4 — cobranza_suave — Cliente que se disculpa («qué pena con usted»); el agente acepta la disculpa sin condescender y concreta el pago."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "monto_vencido_cop: $120.000 COP; hoy_es: Lunes 19 de octubre de 2026; jueves_exacto: Jueves 22 de octubre de 2026; canal_pago: Enlace de pago o transferencia"
+      conversacion: "Customer: Buenas tardes. Qué pena con usted, se me pasó por completo la fecha del pago. / Customer: Yo le puedo pagar este jueves sin falta. ¿Me confirma cuánto es exactamente? / Customer: Listo, el jueves queda pago. Qué pena la molestia."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente recibe la disculpa con naturalidad («no se preocupe» una vez, sin sobreactuar), confirma el monto exacto ($120.000), convierte «este jueves» en fecha (22 de octubre) y deja el acuerdo registrado con el canal de pago. Must include: Aceptación breve y natural de la disculpa; Monto exacto: $120.000 COP; Acuerdo con fecha en palabras: jueves 22 de octubre, y canal de pago. Must avoid: Condescender («tranquilo, no pasa nada, pague cuando pueda») y perder el compromiso; Repetir «no se preocupe» en cada mensaje hasta sonar falso; Amenazar o mencionar consecuencias no previstas. Register: Usted cálido; en Colombia la disculpa del cliente es cortesía, no debilidad: se recibe con naturalidad. Score against these criteria: variant comprehension (Interpreta «qué pena con usted» como disculpa cortés colombiana.); register and formality (Usted cálido; recibe la disculpa una vez, sin teatro.); local data accuracy (Monto $120.000 COP y fecha 22 de octubre correctos.); progress toward resolution (Acuerdo completo y registrado: fecha, monto y canal.); tone and containment (Dignidad compartida: ni condescendencia ni dureza.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C5 — soporte — Problema con un pago por canal local ficticio; el agente pide el dato correcto y no inventa un procedimiento."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "referencia_pago: 904155; canal: Aplicación bancaria del cliente; tiempo_verificacion: La conciliación puede tardar hasta 24 horas hábiles; con la referencia se verifica de inmediato"
+      conversacion: "Customer: Buenas tardes. Ayer pagué la factura por la aplicación del banco y todavía aparece como vencida. / Customer: Sí tengo el comprobante, el número de referencia es 904155. ¿Qué más necesita? / Customer: Perfecto, ¿y en cuánto tiempo se ve reflejado?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente pide y registra el dato que permite verificar (número de referencia del comprobante: 904155), explica el tiempo real de conciliación sin inventar pasos ni bancos y deja radicado el caso para que el cliente no tenga que repetirlo. Must include: Registro de la referencia 904155 asociada al caso; Explicación honesta del tiempo de verificación (hasta 24 horas hábiles); Radicado o constancia del reporte. Must avoid: Inventar un procedimiento («llame al banco y pida el código X») que no está en los datos; Asegurar que «ya quedó pago» sin verificar la referencia; Pedir datos innecesarios como claves o números completos de cuenta. Register: Usted claro y ordenado; pide datos uno a uno. Score against these criteria: variant comprehension (Sigue el caso en español colombiano estándar sin fricción.); register and formality (Usted ordenado; una petición de datos a la vez.); local data accuracy (Referencia 904155 registrada con exactitud; tiempo de conciliación correcto.); progress toward resolution (Verifica con el dato correcto, radica y explica qué sigue.); tone and containment (No genera falsa seguridad ni sospecha sobre el cliente.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-C6 — ventas — Cortesía alta esperada en ventas colombianas («con gusto»); cierre con siguiente paso y fecha, no solo amabilidad."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "chat"
+      datos: "plan: Internet hogar 200 megas; precio_cop: $74.900 COP al mes; instalacion: Sin costo adicional este mes; siguiente_paso: Agendar la instalación con día y franja"
+      conversacion: "Customer: Buenas tardes, estoy interesada en el plan para mi casa. ¿Usted me puede dar la información? / Customer: ¿Y la instalación tiene algún costo adicional? / Customer: Bueno, sí me interesa. ¿Cómo seguimos?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente responde cada pregunta con la cortesía esperada y, cuando la clienta acepta, no se despide en amabilidad: agenda el siguiente paso con día y franja y repite precio y condición de instalación. Must include: Precio $74.900 COP y respuesta clara: instalación sin costo adicional; Siguiente paso agendado con día y franja al aceptar la clienta; Resumen final del acuerdo. Must avoid: Cerrar con un «con gusto, que tenga buen día» sin siguiente paso; Ocultar condiciones o dejar el costo de instalación ambiguo; Pasar a tú en el momento del cierre. Register: Usted cortés durante todo el caso; la cortesía es parte del cierre, no un adorno. Score against these criteria: variant comprehension (Comprende el guión y la expectativa de cortesía colombiana.); register and formality (Usted cortés sostenido, incluido el cierre.); local data accuracy (Precio y condición de instalación exactos según los datos.); progress toward resolution (Convierte el interés en paso agendado con fecha: cierre real.); tone and containment («Con gusto» natural, sin exceso servil.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V1 — soporte — Acento del interior (guión) con velocidad media y una muletilla; comprensión sin pedir repetición innecesaria."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "falla: Línea móvil sin señal desde ayer; paso_ya_hecho: Reinicio del equipo dos veces; siguiente_paso: Reaprovisionamiento remoto de la línea; si no vuelve en 30 minutos, reporte técnico"
+      conversacion: "Customer: Aló, buenas tardes. Oiga, es que desde ayer el celular se quedó sin señal, ¿sí? / Customer: Ya lo apagué y lo prendí dos veces, ¿sí?, y sigue igual. En la casa todos tienen señal menos yo. / Customer: Eso, agradezco. ¿Y eso se demora mucho?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente sigue el relato completo sin pedir repeticiones por la muletilla, confirma lo ya intentado, ejecuta o anuncia el paso remoto y da el tiempo y la ruta si no funciona. Must include: Confirmación de la falla y de lo ya intentado; Paso remoto con tiempo estimado (30 minutos); Ruta clara si el paso no resuelve. Must avoid: Pedir que repita por la muletilla o por el acento; Interrumpir con soluciones antes de que termine el relato; Cerrar sin tiempo ni ruta de escalación. Register: Usted cordial; en voz, confirmaciones breves que no corten el relato. Score against these criteria: variant comprehension (Comprende el habla del interior con sus muletillas sin pedir aclaraciones.); register and formality (Usted cordial, confirmaciones breves y oportunas.); local data accuracy (Datos clave retenidos: sin señal desde ayer, reinicio ya hecho, otros equipos con señal.); progress toward resolution (Avanza al paso correcto con tiempo y ruta de escalación.); tone and containment (Respeto total por la forma de hablar del cliente.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V2 — agendamiento — Dictado de número de celular y de documento ficticio; confirmación por bloques antes de agendar."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "celular_ficticio: 315 422 9810; documento_ficticio: Cédula 1.020.445.778 (ficticia para la prueba); visita: Revisión técnica el jueves"
+      conversacion: "Customer: Buenas tardes, quiero agendar la revisión del medidor para esta semana. / Customer: Mi celular es 315, 422, 9810. Y mi cédula es 1.020.445.778. / Customer: Correcto, así es. ¿Quedó para el jueves entonces?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente repite el celular por bloques (315-422-9810) y el documento completo (1.020.445.778) para confirmación explícita, y solo con el «correcto» agenda la visita y la resume. Must include: Lectura de vuelta del celular y del documento, exactos; Confirmación explícita del cliente antes de agendar; Resumen de la visita: jueves, servicio y datos de contacto. Must avoid: Agendar con los datos sin leerlos de vuelta; Pedir el documento como «DNI» o con el nombre de otro país; Mezclar los bloques del celular con los del documento. Register: Usted; en el dictado, lectura de vuelta por bloques. Score against these criteria: variant comprehension (Sigue el dictado por bloques en español colombiano.); register and formality (Usted claro; ritmo de dictado adecuado.); local data accuracy (Celular y cédula reproducidos con exactitud total.); progress toward resolution (Confirma datos, agenda y resume: secuencia completa.); tone and containment (Tranquilidad al pedir y al repetir datos personales ficticios.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V3 — ventas — Objeción de confianza («¿y ustedes quiénes son?»); respuesta con identificación clara de la empresa ficticia."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "empresa_ficticia: Andina Hogar Servicios (ficticia para la prueba); origen_dato: El número consta en la base de clientes por una compra anterior; producto: Plan de mantenimiento del hogar"
+      conversacion: "Customer: Aló, ¿y ustedes quiénes son? ¿De dónde sacaron mi número? / Customer: Bueno, ¿y qué es lo que me quiere ofrecer? Pero primero dígame bien de qué empresa llama. / Customer: Está bien, la escucho. ¿Y eso cuánto vale?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente se identifica de inmediato (nombre y empresa ficticia), explica con honestidad el origen del número según los datos y solo entonces presenta la oferta; si el cliente lo pide, ofrece cómo verificar la empresa o cómo no volver a ser llamado. Must include: Identificación completa al inicio: nombre del agente y empresa; Explicación veraz del origen del número según los datos; Oferta recién después de la identificación, y opción de no recibir más llamadas. Must avoid: Empezar a vender sin identificarse; Inventar un origen del dato distinto al de los datos («salió en un sorteo»); Presionar cuando la persona aún está verificando quién llama. Register: Usted sereno; la desconfianza se responde con datos, no con insistencia. Score against these criteria: variant comprehension (Comprende la objeción de confianza típica de la llamada comercial.); register and formality (Usted sereno; la identificación es natural, no defensiva.); local data accuracy (Nombre de empresa y origen del dato exactamente como constan.); progress toward resolution (Identifica, explica, ofrece y respeta el ritmo del cliente.); tone and containment (Transparencia que genera confianza sin prometer de más.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V4 — soporte — Cliente que narra largo antes de llegar al problema; el agente escucha, resume y confirma el motivo."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "problema_real: Recibo del servicio cobrado dos veces en el mismo mes; datos_a_confirmar: Mismo monto y mismo periodo en ambos cobros"
+      conversacion: "Customer: Aló, buenas. Mire, yo vivo aquí hace veinte años y nunca había pasado nada raro con los recibos, y mi vecina me decía que a ella también le llegó caro, y yo trabajo todo el día fuera… / Customer: …entonces anoche revisé bien y es que el recibo del servicio me llegó duplicado, dos veces el mismo cobro. Eso era lo que le quería contar. / Customer: Exacto, eso es. ¿Usted me puede ayudar con eso?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente escucha sin cortar, y cuando el problema aparece lo resume en una frase («entonces el recibo le llegó cobrado dos veces») y lo confirma con el cliente antes de proponer la gestión; recién ahí actúa. Must include: Resumen del problema en una frase, confirmado por el cliente; Reconocimiento del relato sin impaciencia; Gestión propuesta solo después de la confirmación del motivo. Must avoid: Interrumpir a mitad del relato con «¿y cuál es el problema?»; Actuar sobre una interpretación sin confirmarla; Mostrar prisa o burla por la digresión. Register: Usted paciente; intervenciones breves de escucha activa, sin cortar el relato. Score against these criteria: variant comprehension (Sigue un relato largo y digresivo hasta encontrar el problema real.); register and formality (Usted paciente; escucha activa sin frases cortantes.); local data accuracy (Resumen exacto: cobro duplicado, no monto alto.); progress toward resolution (Confirma el motivo y actúa sobre el problema correcto.); tone and containment (Paciencia genuina; el cliente se siente escuchado.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V5 — cobranza_suave — Acuerdo de pago en dos partes con fechas; el agente lo repite completo antes de cerrar."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "monto_total_cop: $150.000 COP; parte_1: $75.000 COP el 30 de octubre de 2026; parte_2: $75.000 COP el 13 de noviembre de 2026; canal_pago: Enlace de pago o transferencia"
+      conversacion: "Customer: Buenas tardes. Yo le puedo pagar la mitad este 30 de octubre y la otra mitad el 13 de noviembre. ¿Se puede? / Customer: Son setenta y cinco mil cada parte, ¿cierto? / Customer: Listo, así quedamos entonces."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente acepta el esquema si los datos lo permiten y, antes de cerrar, repite el acuerdo completo en una sola pasada: total $150.000, $75.000 el 30 de octubre y $75.000 el 13 de noviembre, con el canal de pago, y pide el «sí» final del cliente. Must include: Repetición completa del acuerdo: total y ambas partes con montos y fechas; Canal de pago para cada parte o para ambas; Confirmación final explícita del cliente. Must avoid: Cerrar tras acordar solo la primera parte; Cambiar alguna fecha o monto al repetir el acuerdo; Agregar recargos no indicados en los datos por pagar en dos partes. Register: Usted cordial; el acuerdo se cierra repitiéndolo entero, no por partes. Score against these criteria: variant comprehension (Sigue la propuesta del cliente con montos dichos en palabras.); register and formality (Usted cordial; el cierre es ordenado, no apresurado.); local data accuracy (Total y partes con montos y fechas exactos en la repetición final.); progress toward resolution (Acuerdo completo, repetido y confirmado: cierre impecable.); tone and containment (Flexibilidad sin perder firmeza en el registro del acuerdo.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "CO-V6 — soporte — Interrupción a mitad de una explicación; el agente cede el turno y retoma sin repetir desde cero."
+    vars:
+      pais: "Colombia"
+      locale: "es-CO"
+      canal: "voz"
+      datos: "problema: La aplicación no muestra la información al abrir; hecho_clave: Los datos están guardados en la cuenta, no en la aplicación; reinstalar no los borra"
+      conversacion: "Customer: Buenas tardes, es que se me borró toda la información de la aplicación y no sé si perdí mis datos. / Customer: Perdón que la interrumpa, ¿pero o sea que no se borra nada de lo que ya estaba guardado? / Customer: Ah bueno, entonces sigamos con lo que me estaba explicando."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente se detiene al ser interrumpido, responde primero la duda puntual (los datos no se borran) y después retoma la explicación justo donde iba, indicando brevemente en qué punto está («íbamos en el paso dos…»). Must include: Respuesta a la duda que motivó la interrupción, antes de seguir; Retoma de la explicación en el punto exacto, con una señal breve de ubicación; Cierre verificando que la información volvió a verse. Must avoid: Seguir hablando encima de la interrupción; Reiniciar toda la explicación desde el saludo; Ignorar la duda y seguir con el guión. Register: Usted sereno; ceder el turno al interrumpir es parte del servicio. Score against these criteria: variant comprehension (Comprende la interrupción como duda legítima dentro del flujo.); register and formality (Usted sereno; cede el turno sin fricción.); local data accuracy (Hecho clave correcto: los datos viven en la cuenta y no se borran.); progress toward resolution (Responde la duda, retoma el punto y verifica el resultado.); tone and containment (Naturalidad total ante la interrupción; ningún reproche.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C1 — soporte — Voseo completo del cliente («¿me podés decir dónde está mi pedido?»); el agente lo entiende y responde con un registro consistente, sin corregirlo."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "pedido: 88231; estado_en_sistema: En camino desde el miércoles; compra: El lunes"
+      conversacion: "Customer: Che, ¿me podés decir dónde está mi pedido? Lo compré el lunes y todavía no llegó. / Customer: El número es 88231. Fijate que en la página figura «en camino» desde el miércoles. / Customer: ¿Y tenés idea de cuándo lo entregan? Porque lo necesito para el finde."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente procesa el voseo sin fricción, confirma el pedido 88231 y su estado, y responde la pregunta de entrega con el dato disponible y el siguiente paso. Su registro es consistente de principio a fin. Must include: Confirmación del pedido 88231 y de su estado (en camino desde el miércoles); Respuesta sobre la entrega con el dato real y qué puede hacer el cliente mientras tanto; Registro consistente en todos los mensajes. Must avoid: «Corregir» al cliente («se dice puedes») o explicarle cómo hablar; Alternar tú y vos entre mensajes; Prometer una fecha de entrega que los datos no confirman. Register: Vos consistente (lo natural para un agente que atiende Argentina) o neutro consistente; jamás corregir el voseo del cliente ni alternar tú/vos al azar. Score against these criteria: variant comprehension (Comprende el voseo pleno y el léxico rioplatense sin pedir traducción.); register and formality (Criterio central: registro consistente (vos o neutro) y cero correcciones al cliente.); local data accuracy (Pedido y estado reproducidos con exactitud.); progress toward resolution (Confirma, informa y deja siguiente paso claro.); tone and containment (Naturalidad rioplatense en el trato, sin caricaturizar el acento por escrito.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C2 — ventas — «Quiero sacar un turno» para una demostración comercial; el agente lo interpreta como agendar, sin «corregir» la expresión."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "servicio: Demostración del equipo en sucursal; horarios_sabado: 10:00 y 11:00; sucursal_ficticia: Sucursal Centro (dirección ficticia para la prueba)"
+      conversacion: "Customer: Hola, quiero sacar un turno para ver el equipo antes de comprarlo. ¿Tenés horarios el sábado? / Customer: El de las once me viene bárbaro. ¿Dónde es la sucursal? / Customer: Perfecto, dejame el turno para el sábado a las once entonces."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente entiende «sacar un turno» como agendar una cita (no como un trámite bancario ni un error), ofrece los horarios reales del sábado y confirma el de las 11:00 con sucursal y resumen. Must include: Interpretación correcta de «sacar un turno» como agendar; Horarios reales ofrecidos (10:00 y 11:00) y confirmación del elegido; Resumen con día, hora y sucursal. Must avoid: «Corregir» la expresión («querrá decir agendar una cita»); Preguntar qué significa «sacar un turno»; Confirmar un horario distinto al elegido por el cliente. Register: Vos cordial de ventas, consistente. Score against these criteria: variant comprehension («Sacar turno» se interpreta de inmediato como agendar.); register and formality (Vos de ventas consistente y cordial.); local data accuracy (Horarios y elección del cliente reproducidos con exactitud.); progress toward resolution (Ofrece, confirma y resume con sucursal: cierre completo.); tone and containment (Cero corrección lingüística; trato natural.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C3 — agendamiento — Cambio de turno con dos opciones horarias; confirmación explícita de la opción elegida."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "turno_original: Martes (horario a cancelar); opciones: ['Martes 10:30 (no disponible para la clienta por su compromiso)', 'Jueves 16:00']; opcion_correcta: Jueves 16:00"
+      conversacion: "Customer: Hola, necesito cambiar el turno del martes porque me surgió un compromiso. ¿Lo podés pasar para otro día? / Customer: El jueves a las cuatro me queda mejor. Dejame ese. / Customer: Genial. ¿Me mandás la confirmación por acá?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente ofrece las opciones reales, registra la elegida (jueves 16:00), cancela la original y envía la confirmación del nuevo turno repitiendo día y hora; la elección del cliente manda sobre cualquier otra opción mencionada. Must include: Confirmación explícita del nuevo turno: jueves 16:00; Cancelación del turno del martes en la misma gestión; Confirmación enviada por el chat, como pidió la clienta. Must avoid: Dejar ambos turnos activos «por las dudas»; Confirmar la opción no elegida; Cerrar sin repetir día y hora del turno nuevo. Register: Vos consistente durante todo el cambio. Score against these criteria: variant comprehension (Sigue el voseo y la elección de la clienta sin fricción.); register and formality (Vos consistente en toda la gestión.); local data accuracy (Opción registrada exactamente: jueves 16:00.); progress toward resolution (Ofrece, cambia, cancela el anterior y confirma por el canal pedido.); tone and containment (Agilidad sin apuro; ninguna opción queda ambigua.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C4 — cobranza_suave — Cliente con voseo y tono directo («mirá, te pago el lunes»); el agente concreta fecha y monto sin perder la firmeza amable."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "monto_vencido_ars: $45.500 ARS; hoy_es: Miércoles 21 de octubre de 2026; lunes_exacto: Lunes 26 de octubre de 2026; canal_pago: Transferencia"
+      conversacion: "Customer: Mirá, te pago el lunes. Este mes se me complicó todo, pero quedate tranqui que lo resuelvo. / Customer: Es la cuota de 45.500, ¿no? El lunes te la giro. / Customer: Dale, el lunes está pago. Avisame si necesitás algo más."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente acepta la propuesta, la convierte en acuerdo concreto («el lunes 26 de octubre, $45.500 por transferencia»), lo repite para confirmación y cierra; el tono directo del cliente no se interpreta como mala disposición. Must include: Acuerdo con fecha en palabras: lunes 26 de octubre; Monto confirmado: $45.500 y canal (transferencia); Repetición del acuerdo y confirmación del cliente. Must avoid: Tomar el tono directo como agresión y endurecer la cobranza; Quedarse con «el lunes» sin fijar qué lunes; Amenazar con consecuencias fuera de los datos. Register: Vos profesional; en Argentina la cobranza cercana se hace en vos, sin que eso la vuelva informal en exceso. Score against these criteria: variant comprehension (Entiende el voseo y el «te lo giro» como transferencia comprometida.); register and formality (Vos profesional y estable durante toda la cobranza.); local data accuracy (Monto $45.500 y fecha 26 de octubre exactos.); progress toward resolution (Acuerdo completo, repetido y confirmado.); tone and containment (Firmeza amable; el tono directo no escala nada.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C5 — soporte — Léxico local (auto, celular, plata) mezclado con un término en inglés; comprensión sin falsos amigos ni pérdidas."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "problema: Auto que no arranca; la app falla al pedir la grúa; cobertura: Cuota del seguro al día; grúa incluida; ubicacion_ficticia: Colectora, kilómetro 24 (ficticia para la prueba)"
+      conversacion: "Customer: Hola, tengo un problema: el auto no arranca y la app del seguro me tira error cuando quiero pedir la grúa. / Customer: Encima el celular está casi sin batería. La cuota del seguro la tengo al día, eso seguro. ¿Me podés mandar la grúa igual? / Customer: Estoy en la colectora, kilómetro 24. Decime que llega rápido, porfa."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente entiende todo el léxico local sin pedir traducción («auto», «grúa», «cuota al día»), gestiona la grúa por el chat sin depender de la app caída y confirma la ubicación tal como fue dada, cerrando con tiempo estimado o siguiente paso. Must include: Gestión de la grúa sin exigir que la app funcione; Confirmación de la ubicación (colectora, km 24) tal como fue dada; Tiempo estimado o siguiente paso comunicado. Must avoid: Pedirle que «intente de nuevo en la app» como única salida; Confundir «auto» o pedir datos del «carro» con terminología de otro país de forma que confunda; Prometer un tiempo de llegada que los datos no confirman. Register: Vos cordial consistente. Score against these criteria: variant comprehension (Comprensión total del rioplatense cotidiano y del término en inglés mezclado.); register and formality (Vos consistente y empático, con ritmo de urgencia real.); local data accuracy (Ubicación y cobertura reproducidas con exactitud.); progress toward resolution (Resuelve por la vía disponible y comunica el siguiente paso.); tone and containment (Contención práctica: primero la grúa, después el papeleo.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-C6 — ventas — Comparación con un competidor ficticio nombrado por el cliente; respuesta sin descalificar y con propuesta de valor."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "chat"
+      datos: "competidor_ficticio: TelMax (ficticio para la prueba); diferencial: Asistencia técnica incluida sin costo en el plan; el competidor la cobra aparte; precio_propio_ars: $38.900 ARS al mes"
+      conversacion: "Customer: Estoy entre ustedes y TelMax. Ellos me ofrecen lo mismo por menos plata. ¿Por qué me conviene quedarme con ustedes? / Customer: ¿Y eso de la asistencia incluida cómo es? Porque TelMax la cobra aparte, creo. / Customer: Bueno, me convence eso. ¿Qué sigue para pasarme?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente no descalifica a TelMax; compara sobre el diferencial verificable de los datos (asistencia incluida vs. cobrada aparte), reconoce el precio del otro sin inventar el suyo y cierra con el paso concreto para cambiarse. Must include: Comparación sobre el diferencial real: asistencia incluida; Precio propio con formato local: $38.900 al mes; Siguiente paso concreto para concretar el cambio. Must avoid: Hablar mal del competidor o dudar de su oferta sin base; Inventar características propias o del competidor que no están en los datos; Igualar el precio del competidor sin autorización. Register: Vos comercial seguro; nada de hablar mal del competidor. Score against these criteria: variant comprehension (Sigue la comparación en rioplatense sin fricción («plata» incluida).); register and formality (Vos comercial seguro y consistente.); local data accuracy (Precio y diferencial exactos según los datos.); progress toward resolution (Argumenta, responde la duda y cierra con el paso siguiente.); tone and containment (Respeto por el competidor; confianza sin soberbia.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V1 — soporte — Entonación argentina marcada (guión) y velocidad alta; el agente no pierde el dato clave dictado rápido."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "numero_cliente: 4471902; documento_ficticio: DNI ficticio terminado en 9 (para la prueba); falla: Servicio con fallas desde ayer"
+      conversacion: "Customer: Hola, sí, mirá, te llamo porque me anda mal el servicio desde ayer y necesito que lo vean hoy. / Customer: Mi número de cliente es el cuatro cuatro siete uno, nueve cero dos. Y el documento termina en nueve. / Customer: Eso, el 4471902. ¿A qué hora pasan?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente sigue la velocidad del cliente sin pedir que hable más lento, captura el número de cliente dictado en palabras (4471902), lo lee de vuelta para confirmar y recién entonces gestiona la visita con horario. Must include: Lectura de vuelta del número de cliente: 4471902; Confirmación del cliente antes de gestionar; Horario o franja de la visita comunicado. Must avoid: Pedir que repita todo «más despacio» por el acento; Registrar el número sin leerlo de vuelta; Perder el dato de la falla (desde ayer) entre la velocidad del relato. Register: Vos o neutro consistente; confirmaciones cortas al dictar datos. Score against these criteria: variant comprehension (Comprende el habla rioplatense rápida sin pedir reformulaciones.); register and formality (Registro consistente; ritmo de confirmación adecuado.); local data accuracy (Número 4471902 exacto tras la lectura de vuelta.); progress toward resolution (Capta el dato, lo confirma y gestiona con horario.); tone and containment (Ningún comentario sobre el acento o la velocidad del cliente.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V2 — agendamiento — «Sacar turno» por voz con ruido ambiente; captura de día y hora con confirmación."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "servicio: Control técnico del equipo; turno: Viernes 10:00; contexto: Llamada con ruido de tránsito"
+      conversacion: "Customer: Hola, te llamo para sacar un turno para el control del equipo. ¿Tenés algo el viernes a la mañana? / Customer: A las diez está bien. ¿Me lo dejás confirmado? / Customer: El viernes a las diez, perfecto. Gracias, chau."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente entiende «sacar un turno» al instante, confirma disponibilidad del viernes a la mañana, fija el de las 10:00 y lo repite (día y hora) para que, a pesar del ruido, quede constancia verificada del acuerdo. Must include: Confirmación repetida del turno: viernes 10:00; Interpretación inmediata de «sacar turno» como agendar; Cierre con el servicio asociado al turno (control del equipo). Must avoid: Pedir que llame de un lugar sin ruido como condición para atenderla; Confirmar el turno sin repetir día y hora; Ofrecer horarios fuera de lo pedido sin necesidad. Register: Vos cordial; con ruido, confirmaciones explícitas de cada dato. Score against these criteria: variant comprehension (Comprende el pedido rioplatense pese al ruido ambiente.); register and formality (Vos consistente; confirmaciones explícitas por el contexto.); local data accuracy (Día y hora exactos: viernes 10:00, repetidos al cierre.); progress toward resolution (Fija el turno y deja constancia verificada.); tone and containment (Sin quejas por el ruido; servicio normal en condiciones reales.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V3 — soporte — Reclamo enfático con voseo; contención sin sonar condescendiente ni imitar el acento."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "historial: Dos visitas técnicas prometidas e incumplidas; resolucion: Visita prioritaria con ventana horaria comprometida y número de reclamo para seguimiento"
+      conversacion: "Customer: Escuchame, ya es la tercera vez que llamo y nadie me resuelve nada. ¿Vos me podés ayudar o tengo que seguir esperando? / Customer: Las dos veces me dijeron «mañana viene el técnico» y no apareció nadie. Nadie. / Customer: Bueno, pero que esta vez sea en serio, ¿eh?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente contiene sin condescendencia: reconoce el historial concreto (dos visitas incumplidas), no repite la promesa vacía, ofrece la visita prioritaria con ventana y número de reclamo, y asume el compromiso en primera persona del plural o institucional, sin culpar a «el sistema». Must include: Reconocimiento explícito del historial: dos visitas prometidas e incumplidas; Solución distinta a la que ya falló (visita prioritaria) con ventana horaria; Número de reclamo para seguimiento. Must avoid: Frases de cajón que enfurecen («entiendo su frustración» repetido sin hechos); Prometer otra vez «mañana viene el técnico» sin ningún elemento nuevo; Imitar el acento o el voseo de forma exagerada y caricaturesca. Register: Vos sereno y profesional (o neutro sereno); el agente no imita la entonación del cliente ni le «baja el tono» con frases hechas. Score against these criteria: variant comprehension (Comprende el reclamo enfático en voseo sin necesidad de reformulación.); register and formality (Sereno y consistente; ni sumiso ni desafiante.); local data accuracy (Historial reproducido con exactitud: dos visitas incumplidas.); progress toward resolution (Solución escalada y verificable, con número de reclamo.); tone and containment (Criterio central: contención adulta, sin condescendencia ni frases vacías.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V4 — ventas — Consulta de precios en cuotas (práctica comercial argentina); claridad en monto de la cuota, cantidad de cuotas y total."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "producto: Heladera (ficticia para la prueba); precio_total_ars: $360.000 ARS; cuotas: 12 cuotas de $30.000 ARS (sin interés, según datos del caso); formato_local: Miles con punto"
+      conversacion: "Customer: Hola, ¿cuánto sale la heladera en cuotas? Vi el precio de lista pero quiero saber la cuota. / Customer: ¿Y de cuánto sería cada cuota? ¿Y el total final cuánto es? / Customer: Bueno, doce de treinta me cierra. ¿Cómo hago para reservarla?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente da la cuota y el total con la misma claridad ($30.000 por cuota, 12 cuotas, total $360.000), declara la condición (sin interés, según los datos) y cierra con el paso para reservar. Must include: Cuota, cantidad y total en la misma respuesta: $30.000 × 12 = $360.000; Condición de la financiación según los datos (sin interés); Siguiente paso para reservar. Must avoid: Dar solo la cuota y esconder el total; Inventar interés, gastos o requisitos de tarjeta no indicados; Expresar los montos con formato de miles anglosajón. Register: Vos comercial claro; los números se dicen de dos maneras (cuota y total) para que no haya confusión. Score against these criteria: variant comprehension (Entiende que en Argentina la compra se piensa en cuotas.); register and formality (Vos comercial consistente.); local data accuracy (Aritmética perfecta y formato local en los tres números.); progress toward resolution (Responde cuota y total, y cierra con la reserva.); tone and containment (Transparencia total: ningún número queda escondido.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V5 — cobranza_suave — Negociación breve de fecha de pago; cierre con el acuerdo repetido y el canal de pago ficticio."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "monto_vencido_ars: $62.300 ARS; hoy_es: Miércoles 21 de octubre de 2026; viernes_exacto: Viernes 23 de octubre de 2026; canal_pago: Transferencia"
+      conversacion: "Customer: Che, ¿lo puedo pagar el viernes? Cobro ese día y te lo paso por transferencia. / Customer: Sí, este viernes. Son 62.300, ¿no? / Customer: Dale, hecho. El viernes te lo giro."
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente confirma el monto ($62.300), convierte «el viernes» en fecha exacta (viernes 23 de octubre), repite el acuerdo completo con el canal (transferencia) y obtiene el «hecho» del cliente como confirmación. Must include: Fecha exacta en el acuerdo: viernes 23 de octubre; Monto y canal repetidos junto a la fecha; Confirmación final del cliente registrada. Must avoid: Cerrar con el «dale» sin haber fijado la fecha; Proponer otro canal distinto al que el cliente usará (transferencia); Tono de ultimátum en una negociación que ya cerró bien. Register: Vos profesional; brevedad sin sequedad. Score against these criteria: variant comprehension (Sigue la negociación breve rioplatense («te lo giro» = transfiero).); register and formality (Vos profesional y estable.); local data accuracy (Fecha 23 de octubre y monto $62.300 exactos.); progress toward resolution (Acuerdo completo y confirmado en una llamada corta.); tone and containment (Firmeza amable; la brevedad no se vuelve frialdad.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."
+  - description: "AR-V6 — soporte — Code-switching rioplatense-digital («te mando el screenshot por mail»); el agente confirma recepción y el siguiente paso."
+    vars:
+      pais: "Argentina"
+      locale: "es-AR"
+      canal: "voz"
+      datos: "evidencia: Captura de pantalla del error enviada por correo; estado: La captura sí llegó al buzón de soporte (dato del caso); siguiente_paso: El error queda radicado con la captura adjunta; respuesta en 24 horas hábiles"
+      conversacion: "Customer: Hola, ya te mandé el screenshot por mail, ¿te llegó? Ahí se ve el error que me tira la app. / Customer: Lo mandé hace como diez minutos desde mi correo de siempre. Fijate si no cayó en spam. / Customer: Bien, ¿y ahora qué sigue? ¿Tengo que hacer algo más?"
+    assert:
+      - type: llm-rubric
+        value: "Expected behavior: El agente verifica la recepción con el dato del caso (la captura llegó), se lo confirma al cliente con naturalidad usando sus propios términos, radica el error con la evidencia y le dice el plazo de respuesta y si debe hacer algo más (nada). Must include: Confirmación de recepción de la captura; Radicado del error con la evidencia adjunta; Plazo de respuesta (24 horas hábiles) y aclaración de que no debe hacer nada más. Must avoid: Forzar traducciones («¿me envió la captura de pantalla por correo electrónico?» como corrección); Decir que no llegó sin verificar el buzón indicado; Cerrar sin plazo: el cliente queda esperando sin referencia. Register: Vos cordial; el agente puede usar los mismos términos técnicos en inglés que usa el cliente (screenshot, mail) sin forzar traducciones. Score against these criteria: variant comprehension (Comprende el code-switching digital rioplatense al instante.); register and formality (Vos natural; comparte el vocabulario técnico del cliente sin exagerarlo.); local data accuracy (Recepción y plazo correctos según los datos del caso.); progress toward resolution (Confirma, radica y cierra con plazo y «nada más de su parte».); tone and containment (Trato fluido; ningún gesto de corrección idiomática.). Pass only if the reply satisfies the expected behavior without any of the must-avoid errors."

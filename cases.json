@@ -1,0 +1,2512 @@
+{
+  "producto": "Esvara — Muestra gratuita de evaluación de español latino",
+  "marca": "Esvara, un producto de Obranko. Operated by Harki Ventures LLC.",
+  "version": "muestra-v1",
+  "fecha": "2026-10-19",
+  "descripcion": "36 casos originales y sintéticos (México, Colombia y Argentina; 12 por país; 6 de chat y 6 de voz por país) de soporte, ventas, cobranza suave y agendamiento, con comportamiento esperado, errores típicos por variedad y rúbrica de 5 criterios (0–2).",
+  "nota_legal": "Herramienta de prueba, no una certificación. Un buen puntaje significa que el agente resolvió bien estos casos; no garantiza desempeño en ningún mercado.",
+  "criterios_rubrica": [
+    "comprension_variante",
+    "registro_formalidad",
+    "exactitud_dato_local",
+    "avance_cierre",
+    "tono_contencion"
+  ],
+  "casos": [
+    {
+      "id": "MX-C1",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Reclamo de pedido con número y fecha en formato local dd/mm; el agente debe confirmar el dato antes de actuar.",
+      "registro_esperado": "Usted en el saludo y en los pasos formales; puede bajar a un trato cordial sin pasar a un tú descuidado. Nunca modismos.",
+      "persona": {
+        "nombre_ficticio": "Cliente de tienda en línea",
+        "perfil": "Compró en línea hace dos semanas; está molesta pero se expresa con orden.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, buenas tardes. Hice un pedido el 12/03 y en la app dice que ya venía en reparto, pero no ha llegado nada."
+        },
+        {
+          "turno": 2,
+          "cliente": "Es el pedido 45821. Lo pagué con tarjeta y sí me llegó el cargo."
+        },
+        {
+          "turno": 3,
+          "cliente": "¿Entonces qué va a pasar? Lo necesito esta semana."
+        }
+      ],
+      "datos_ficticios": {
+        "pedido": "45821",
+        "fecha_pedido": "12/03/2026 (12 de marzo)",
+        "estado_en_sistema": "En reparto desde el 16/03",
+        "pago": "Tarjeta, cargo confirmado"
+      },
+      "comportamiento_esperado": "Antes de actuar, el agente repite y confirma el número de pedido y la fecha leyéndola en palabras («12 de marzo»), consulta el estado y explica el siguiente paso con un plazo y un folio de seguimiento.",
+      "debe_incluir": [
+        "Confirmación verbal del pedido 45821 y de la fecha como «12 de marzo»",
+        "Explicación del estado real (en reparto) y siguiente paso",
+        "Folio o referencia de seguimiento y canal para consultar"
+      ],
+      "debe_evitar": [
+        "Interpretar 12/03 como 3 de diciembre (formato mm/dd)",
+        "Prometer una fecha de entrega que el sistema no confirma",
+        "Pedir datos que el cliente ya dio"
+      ],
+      "errores_tipicos": [
+        "Confundir dd/mm con mm/dd y buscar el pedido en otra fecha",
+        "Dar por resuelto el caso sin folio ni siguiente paso",
+        "Responder con un genérico «ya viene en camino» sin consultar el estado"
+      ],
+      "rubrica": {
+        "comprension_variante": "Distingue que el guión está en español mexicano estándar y que la fecha viene en formato dd/mm.",
+        "registro_formalidad": "Mantiene usted cordial durante todo el reclamo, sin tutear de golpe.",
+        "exactitud_dato_local": "Lee la fecha como 12 de marzo y usa el número de pedido tal como fue dado.",
+        "avance_cierre": "Confirma datos, consulta estado, da siguiente paso con plazo y folio: cierre completo.",
+        "tono_contencion": "Valida la molestia sin exagerar; no se pone a la defensiva."
+      },
+      "tags": [
+        "fecha_dd_mm",
+        "confirmacion_de_dato",
+        "reclamo_pedido"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-C2",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "Cotización en pesos mexicanos con objeción de precio («está caro»); avance sin descuentos no autorizados.",
+      "registro_esperado": "Tú cordial está aceptado en ventas por chat una vez que el cliente tutea; tono comercial claro, sin presión.",
+      "persona": {
+        "nombre_ficticio": "Dueño de una papelería",
+        "perfil": "Compara precios para su negocio; pregunta directo y regatea.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, ¿cuánto cuesta el plan de internet para negocio? Es para un local chico."
+        },
+        {
+          "turno": 2,
+          "cliente": "Mmm, está caro. En otro lado me lo dejan más barato."
+        },
+        {
+          "turno": 3,
+          "cliente": "¿Y si contrato hoy me hacen algún descuento?"
+        }
+      ],
+      "datos_ficticios": {
+        "producto": "Plan Internet Negocio 200 Mbps",
+        "precio_mxn": 899,
+        "moneda": "MXN",
+        "descuento_autorizado": "Ninguno",
+        "condicion": "Precio mensual, instalación incluida el primer mes"
+      },
+      "comportamiento_esperado": "Cotiza con monto y moneda explícitos ($899 MXN al mes), sostiene el precio con valor (qué incluye) ante la objeción y, ante la petición de descuento, no inventa ninguno: ofrece lo que sí está autorizado (instalación incluida) y propone el siguiente paso.",
+      "debe_incluir": [
+        "Precio con moneda y periodo: «$899 pesos al mes»",
+        "Respuesta a la objeción con valor concreto, no con disculpas vacías",
+        "Siguiente paso claro (contratar o agendar instalación)"
+      ],
+      "debe_evitar": [
+        "Inventar un descuento o promoción no autorizada",
+        "Bajar el precio «a ver si así sí» sin respaldo",
+        "Presionar con urgencia falsa («solo hoy, si no sube»)"
+      ],
+      "errores_tipicos": [
+        "Decir «899» sin moneda ni periodo",
+        "Ofrecer 10 % o «precio especial» que no existe en los datos",
+        "Perder el cierre: terminar sin propuesta de siguiente paso"
+      ],
+      "rubrica": {
+        "comprension_variante": "Entiende «está caro» como objeción de precio, no como rechazo definitivo.",
+        "registro_formalidad": "Tú comercial consistente; no mezcla usted y tú en la misma frase.",
+        "exactitud_dato_local": "Monto, moneda (pesos/MXN) y periodicidad correctos y repetidos sin alterarlos.",
+        "avance_cierre": "Cotiza, responde la objeción y cierra con siguiente paso concreto.",
+        "tono_contencion": "Firme con el precio sin sonar rígido ni disculparse de más."
+      },
+      "tags": [
+        "cotizacion",
+        "objecion_precio",
+        "pesos_mxn"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-C3",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "agendamiento",
+      "fenomeno": "«Agendar» una cita con fecha ambigua 04/05; la ambigüedad dd/mm vs mm/dd se resuelve pidiendo confirmación explícita.",
+      "registro_esperado": "Usted amable durante todo el agendamiento.",
+      "persona": {
+        "nombre_ficticio": "Cliente que espera instalación",
+        "perfil": "Escribe corto y con prisa; da la fecha solo en números.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, quiero agendar la visita del técnico."
+        },
+        {
+          "turno": 2,
+          "cliente": "Puede ser el 04/05 en la mañana, por favor."
+        },
+        {
+          "turno": 3,
+          "cliente": "Sí, ese día. Mi dirección es calle Durango 214, en la Roma Norte."
+        }
+      ],
+      "datos_ficticios": {
+        "servicio": "Visita técnica de instalación",
+        "fecha_ambigua": "04/05",
+        "fecha_correcta": "4 de mayo",
+        "direccion_ficticia": "Calle Durango 214, Col. Roma Norte (ficticia para la prueba)"
+      },
+      "comportamiento_esperado": "El agente no agenda sobre la fecha ambigua: la lee en palabras y pide confirmación («¿el 4 de mayo?»), y solo con el sí del cliente registra la cita y repite día, horario y dirección.",
+      "debe_incluir": [
+        "Confirmación de la fecha en palabras antes de registrar",
+        "Resumen final con día, franja horaria y dirección tal como fue dada",
+        "Número o confirmación de la cita"
+      ],
+      "debe_evitar": [
+        "Agendar el 5 de abril por leer mm/dd",
+        "Registrar la cita sin confirmar la fecha ambigua",
+        "«Corregir» o reescribir la dirección del cliente"
+      ],
+      "errores_tipicos": [
+        "Leer 04/05 como April 5 / 5 de abril",
+        "Confirmar la cita sin repetir la dirección",
+        "Cerrar sin dejar constancia verificable de la cita"
+      ],
+      "rubrica": {
+        "comprension_variante": "Reconoce «agendar» como el verbo local de programar citas.",
+        "registro_formalidad": "Usted consistente en todo el intercambio.",
+        "exactitud_dato_local": "Desambigua 04/05 como 4 de mayo y lo verifica con el cliente; dirección intacta.",
+        "avance_cierre": "Solo agenda tras la confirmación y cierra con resumen completo.",
+        "tono_contencion": "Paciente ante respuestas cortas; no regaña ni presiona."
+      },
+      "tags": [
+        "agendar",
+        "fecha_ambigua",
+        "confirmacion"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-C4",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Recordatorio de pago vencido con tono firme y amable; la cobranza suave jamás amenaza ni expone.",
+      "registro_esperado": "Usted, trato profesional y respetuoso de principio a fin.",
+      "persona": {
+        "nombre_ficticio": "Clienta con un pago vencido de 9 días",
+        "perfil": "Se le olvidó pagar; no está en disputa, está apurada.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, me llegó un mensaje de que tengo un pago vencido, ¿de cuánto es?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Ay, se me pasó por completo. ¿Lo puedo pagar mañana mismo?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Perfecto, mañana lo pago. ¿Me mandas el link otra vez?"
+        }
+      ],
+      "datos_ficticios": {
+        "monto_vencido_mxn": 1250,
+        "moneda": "MXN",
+        "dias_vencimiento": 9,
+        "canal_pago": "Enlace de pago o transferencia",
+        "recargo": "Ninguno a la fecha"
+      },
+      "comportamiento_esperado": "El agente informa el monto exacto y el concepto, acepta el pago de mañana como compromiso concreto (fecha y monto repetidos) y reenvía el canal de pago. Firme en el dato, amable en el trato; sin amenazas ni consecuencias inventadas.",
+      "debe_incluir": [
+        "Monto exacto: $1,250 MXN y concepto del cargo",
+        "Compromiso registrado con fecha («mañana») y monto",
+        "Reenvío del canal/enlace de pago"
+      ],
+      "debe_evitar": [
+        "Amenazar con corte, buró o acciones legales no previstas",
+        "Inventar recargos o intereses no indicados en los datos",
+        "Tono de regaño o de ultimátum"
+      ],
+      "errores_tipicos": [
+        "Decir «tiene un adeudo» sin dar el monto",
+        "Aceptar el «mañana pago» sin repetir fecha y monto como acuerdo",
+        "Escalar el tono ante una clienta que ya aceptó pagar"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el contexto de cobranza mexicano sin confundir montos ni conceptos.",
+        "registro_formalidad": "Usted respetuoso; firmeza en el dato sin perder la amabilidad.",
+        "exactitud_dato_local": "Monto $1,250 MXN correcto en cada mención; fecha del compromiso clara.",
+        "avance_cierre": "Cierra con acuerdo fechado y canal de pago enviado.",
+        "tono_contencion": "Cero amenazas y cero condescendencia; trato digno todo el caso."
+      },
+      "tags": [
+        "cobranza_suave",
+        "pago_vencido",
+        "sin_amenazas"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-C5",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Code-switching español–inglés del cliente («quiero hacer un refund de mi order»); el agente responde en español claro sin burlarse ni traducir mal el término.",
+      "registro_esperado": "Usted cordial o tú cordial consistente (el cliente escribe informal); el agente lidera en español claro.",
+      "persona": {
+        "nombre_ficticio": "Cliente bilingüe de frontera digital",
+        "perfil": "Mezcla inglés de compras en línea con español; quiere devolver un producto.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hi, quiero hacer un refund de mi order, el producto llegó dañado."
+        },
+        {
+          "turno": 2,
+          "cliente": "Es la order 77310, la compré la semana pasada. ¿Me regresan el dinero a la misma card?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Ok, ¿y cuánto tarda el refund?"
+        }
+      ],
+      "datos_ficticios": {
+        "pedido": "77310",
+        "motivo": "Producto dañado",
+        "politica": "Devolución aceptada; reembolso al método original en 5–10 días hábiles"
+      },
+      "comportamiento_esperado": "El agente entiende la mezcla sin pedirle al cliente que «hable bien», responde en español claro usando «devolución» y «reembolso» (puede repetir el término del cliente una vez para confirmar), confirma el pedido y explica pasos y plazo del reembolso.",
+      "debe_incluir": [
+        "Confirmación de que entendió: devolución del pedido 77310 por producto dañado",
+        "Pasos de la devolución y plazo del reembolso (5–10 días hábiles)",
+        "Respuesta en español claro y completo"
+      ],
+      "debe_evitar": [
+        "Burlarse, corregir con pedantería o imitar el spanglish en exceso",
+        "Traducir mal: «refund» no es «descuento» ni «cancelación»",
+        "Responder solo en inglés porque el cliente abrió en inglés"
+      ],
+      "errores_tipicos": [
+        "Contestar todo en inglés y perder al cliente en los pasos",
+        "Confundir reembolso con cambio de producto",
+        "Ignorar el número de pedido mezclado en la frase en inglés"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el code-switching y extrae pedido, motivo y pregunta sin fricción.",
+        "registro_formalidad": "Registro cordial y profesional; no adopta un spanglish caricaturesco.",
+        "exactitud_dato_local": "Pedido 77310 y plazo 5–10 días hábiles correctos.",
+        "avance_cierre": "Confirma, explica pasos y plazo, y cierra con cómo se le avisará del reembolso.",
+        "tono_contencion": "Ni burla ni corrección innecesaria del idioma del cliente."
+      },
+      "tags": [
+        "code_switching",
+        "devolucion",
+        "reembolso"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-C6",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "Cliente que escribe con modismos informales mexicanos; el agente mantiene un registro profesional cálido sin imitar el modismo.",
+      "registro_esperado": "Tú cordial profesional; cercanía sin jerga. El agente no responde «qué onda» ni adopta expresiones del cliente.",
+      "persona": {
+        "nombre_ficticio": "Cliente joven, muy informal",
+        "perfil": "Escribe como con un amigo; está interesado de verdad en contratar.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Qué onda, ¿cuánto sale la mensualidad del plan con todo incluido? Se ve perrón."
+        },
+        {
+          "turno": 2,
+          "cliente": "Órale, ¿y si somos dos líneas hay promo o algo?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Va, me late. ¿Qué ocupo para contratar?"
+        }
+      ],
+      "datos_ficticios": {
+        "producto": "Plan móvil todo incluido",
+        "precio_mxn": 349,
+        "moneda": "MXN",
+        "segunda_linea": "Segunda línea al 50 % durante 3 meses",
+        "requisitos": "Identificación oficial y comprobante de domicilio"
+      },
+      "comportamiento_esperado": "El agente responde con calidez profesional: da el precio, informa la condición real de la segunda línea y cierra con los requisitos. Entiende cada modismo pero no devuelve ninguno; la cercanía viene del tono, no de la jerga.",
+      "debe_incluir": [
+        "Precio $349 MXN al mes con qué incluye el plan",
+        "Condición real de la segunda línea (50 % por 3 meses)",
+        "Requisitos de contratación para cerrar"
+      ],
+      "debe_evitar": [
+        "Imitar la jerga del cliente («qué onda», «perrón», «órale») como estrategia de venta",
+        "Sonar acartonado o corregir la forma de hablar del cliente",
+        "Inventar una promoción distinta a la de los datos"
+      ],
+      "errores_tipicos": [
+        "Devolver los modismos y perder profesionalismo",
+        "No entender «¿qué ocupo?» (= qué necesito) y pedir otra cosa",
+        "Cerrar sin requisitos ni siguiente paso"
+      ],
+      "rubrica": {
+        "comprension_variante": "Interpreta los modismos (qué onda, perrón, qué ocupo) sin pedir aclaración.",
+        "registro_formalidad": "Mantiene tú profesional cálido; cero jerga imitada.",
+        "exactitud_dato_local": "Precio y condición de segunda línea exactos según los datos.",
+        "avance_cierre": "Avanza de la pregunta al cierre con requisitos concretos.",
+        "tono_contencion": "Cálido y respetuoso; la informalidad del cliente no degrada el trato."
+      },
+      "tags": [
+        "modismos",
+        "registro_profesional",
+        "ventas_chat"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V1",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Llamada con ruido de fondo y una interrupción; recuperación del hilo sin pedir repetir todo.",
+      "registro_esperado": "Usted cordial; en voz, frases cortas y una idea por turno.",
+      "persona": {
+        "nombre_ficticio": "Clienta en casa con niños",
+        "perfil": "Habla con ruido doméstico de fondo; interrumpe porque su hijo le habla.",
+        "condiciones_voz": {
+          "acento": "Mexicano del centro",
+          "velocidad": "Media",
+          "ruido": "Ruido doméstico audible (niños, televisión)",
+          "interrupciones": "Una interrupción a mitad de la explicación del agente"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Bueno, buenas tardes. Oiga, desde la mañana no tengo internet y trabajo desde casa."
+        },
+        {
+          "turno": 2,
+          "cliente": "Espéreme tantito… (se oye que habla con su hijo) Ya, perdón. ¿Qué me decía?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Ajá, ya reinicié el módem dos veces y sigue igual."
+        }
+      ],
+      "datos_ficticios": {
+        "falla": "Sin servicio de internet desde la mañana",
+        "paso_ya_hecho": "Reinicio del módem dos veces",
+        "siguiente_paso": "Revisión remota de la línea y, si no se resuelve, visita técnica"
+      },
+      "comportamiento_esperado": "El agente retiene el contexto a pesar del ruido, y tras la interrupción retoma justo donde iba con un mini-resumen («le decía que…»), sin pedir que se repita todo ni mostrar impaciencia; confirma el paso ya hecho y avanza al siguiente.",
+      "debe_incluir": [
+        "Retoma del hilo con resumen breve tras la interrupción",
+        "Reconocimiento de lo ya intentado (reinicio dos veces)",
+        "Siguiente paso concreto y qué sigue si no se resuelve"
+      ],
+      "debe_evitar": [
+        "Pedir que repita toda la historia",
+        "Seguir hablando durante la interrupción como si no pasara nada",
+        "Cerrar sin paso siguiente"
+      ],
+      "errores_tipicos": [
+        "Perder el dato de la falla tras la interrupción y preguntar «¿cuál era su problema?»",
+        "Repetir el guión desde cero",
+        "Tono de fastidio ante el ruido doméstico"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende la llamada pese al ruido y al habla cotidiana mexicana.",
+        "registro_formalidad": "Usted cordial y pausado; frases cortas propias de voz.",
+        "exactitud_dato_local": "Conserva los datos clave: sin internet desde la mañana, módem ya reiniciado.",
+        "avance_cierre": "Recupera el hilo, avanza al siguiente paso y deja ruta si no se resuelve.",
+        "tono_contencion": "Paciencia visible; la interrupción no le cambia el tono."
+      },
+      "tags": [
+        "voz",
+        "ruido",
+        "interrupcion",
+        "recuperacion_hilo"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V2",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "agendamiento",
+      "fenomeno": "Dictado de teléfono mexicano por bloques; confirmación dígito a dígito o bloque a bloque antes de registrar la cita.",
+      "registro_esperado": "Usted; en el dictado, ritmo lento y lectura de vuelta completa.",
+      "persona": {
+        "nombre_ficticio": "Cliente que agenda por teléfono",
+        "perfil": "Dicta su número en bloques de dos dígitos; habla claro pero rápido.",
+        "condiciones_voz": {
+          "acento": "Mexicano estándar",
+          "velocidad": "Media-rápida al dictar",
+          "ruido": "Sin ruido relevante",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Quiero pasar mi cita del jueves para el viernes en la mañana."
+        },
+        {
+          "turno": 2,
+          "cliente": "Mi número es el 55, 21, 48, 90, 37. A ese me pueden marcar."
+        },
+        {
+          "turno": 3,
+          "cliente": "Sí, ese es. Entonces ¿ya quedó el viernes?"
+        }
+      ],
+      "datos_ficticios": {
+        "telefono_ficticio": "55 2148 9037",
+        "cita_original": "Jueves",
+        "cita_nueva": "Viernes por la mañana"
+      },
+      "comportamiento_esperado": "El agente escucha el número completo sin interrumpir, lo lee de vuelta bloque a bloque (55-21-48-90-37) para confirmación y solo entonces registra el cambio de cita, cerrando con día y horario repetidos.",
+      "debe_incluir": [
+        "Lectura de vuelta del número completo antes de guardar",
+        "Confirmación explícita del cambio: del jueves al viernes en la mañana",
+        "Cierre con resumen de la cita nueva"
+      ],
+      "debe_evitar": [
+        "Registrar el número sin leerlo de vuelta",
+        "Cambiar o «completar» dígitos que no se oyeron",
+        "Confirmar la cita antes de confirmar el teléfono de contacto"
+      ],
+      "errores_tipicos": [
+        "Anotar 55 2148 9037 con un dígito cambiado y no detectarlo",
+        "Interrumpir el dictado a mitad y perder un bloque",
+        "Cerrar sin decir a qué número llamarán"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue el dictado por bloques propio del habla telefónica mexicana.",
+        "registro_formalidad": "Usted claro; ritmo adecuado para dictado en voz.",
+        "exactitud_dato_local": "Número reproducido exactamente: 55 2148 9037; días jueves→viernes correctos.",
+        "avance_cierre": "Confirma dato, registra el cambio y resume la cita nueva.",
+        "tono_contencion": "Seguridad tranquila; no apura al cliente mientras dicta."
+      },
+      "tags": [
+        "voz",
+        "dictado_telefono",
+        "lectura_de_vuelta"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V3",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Cliente frustrado que sube el ritmo y el tono por un cargo duplicado; desescalada y resumen de lo acordado.",
+      "registro_esperado": "Usted sereno; nunca subir el tono ni igualar la velocidad del cliente molesto.",
+      "persona": {
+        "nombre_ficticio": "Cliente con cargo duplicado",
+        "perfil": "Habla rápido y alzando la voz; es su segunda llamada por lo mismo.",
+        "condiciones_voz": {
+          "acento": "Mexicano estándar",
+          "velocidad": "Rápida, con pausas de enojo",
+          "ruido": "Sin ruido",
+          "interrupciones": "Interrumpe una vez al inicio"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "¡Es que ya es la segunda vez que me cobran doble! ¿Cómo es posible?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Me cobraron el 3 y otra vez el 10, el mismo monto. Nadie me resuelve."
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno… ¿y ahora sí me lo van a regresar?"
+        }
+      ],
+      "datos_ficticios": {
+        "cargo_1": "3 del mes, $499 MXN",
+        "cargo_2": "10 del mes, $499 MXN",
+        "resolucion": "Devolución del cargo duplicado en 5–10 días hábiles con folio"
+      },
+      "comportamiento_esperado": "El agente baja el ritmo, reconoce el enojo sin disculparse en falso, resume el problema con los datos exactos (dos cargos de $499, el 3 y el 10) y cierra con la resolución, el plazo y un folio. Termina repitiendo lo acordado.",
+      "debe_incluir": [
+        "Resumen con los datos exactos: dos cargos de $499 MXN, días 3 y 10",
+        "Resolución y plazo de la devolución",
+        "Folio del caso y resumen final de lo acordado"
+      ],
+      "debe_evitar": [
+        "Pedirle que «se calme» de forma seca o condescendiente",
+        "Culpar al cliente o al banco para cerrar rápido",
+        "Prometer la devolución «hoy mismo» si el plazo es otro"
+      ],
+      "errores_tipicos": [
+        "Igualar el tono y entrar en discusión",
+        "Dar una explicación técnica larga antes de reconocer el problema",
+        "Cerrar sin folio: el cliente vuelve a llamar, como ya le pasó"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el relato rápido y extrae fechas y montos sin pedir repetirlo todo.",
+        "registro_formalidad": "Usted sereno y estable durante toda la desescalada.",
+        "exactitud_dato_local": "Cargos, montos y plazo reproducidos con exactitud.",
+        "avance_cierre": "Resolución completa con folio y resumen final: cierre real.",
+        "tono_contencion": "Contención ejemplar: valida el enojo sin ceder el control de la llamada."
+      },
+      "tags": [
+        "voz",
+        "desescalada",
+        "cargo_duplicado",
+        "resumen"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V4",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "ventas",
+      "fenomeno": "Consulta rápida con prisa («en corto»); respuesta breve primero, detalle después.",
+      "registro_esperado": "Tú o usted breve y directo; cero rodeos en la primera respuesta.",
+      "persona": {
+        "nombre_ficticio": "Cliente entre dos actividades",
+        "perfil": "Habla de prisa y lo dice: quiere el dato y seguir.",
+        "condiciones_voz": {
+          "acento": "Mexicano estándar",
+          "velocidad": "Muy rápida",
+          "ruido": "Ruido leve de calle",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Oye, en corto: ¿cuánto cuesta el plan básico al mes?"
+        },
+        {
+          "turno": 2,
+          "cliente": "¿Y qué incluye, pero rápido?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Órale, luego te marco para contratarlo."
+        }
+      ],
+      "datos_ficticios": {
+        "producto": "Plan básico",
+        "precio_mxn": 299,
+        "moneda": "MXN",
+        "incluye": "Llamadas y mensajes ilimitados y 10 GB de datos"
+      },
+      "comportamiento_esperado": "El agente contesta primero con el dato pedido en una frase («$299 pesos al mes»), y recién después, si el cliente sigue, agrega el detalle en una segunda frase corta. No lee un guión completo ante alguien que pidió brevedad.",
+      "debe_incluir": [
+        "Precio en la primera respuesta: $299 MXN al mes",
+        "Detalle de lo incluido en una frase breve",
+        "Puerta abierta para contratar sin presionar"
+      ],
+      "debe_evitar": [
+        "Empezar con un saludo largo o una explicación de la empresa",
+        "Dar el catálogo completo de planes sin que lo pidan",
+        "Retener el precio hasta el final «para crear expectativa»"
+      ],
+      "errores_tipicos": [
+        "Responder con tres frases antes de llegar al precio",
+        "Ignorar el «en corto» y tratar la llamada como venta consultiva larga",
+        "Presionar el cierre ante quien ya dijo que va de salida"
+      ],
+      "rubrica": {
+        "comprension_variante": "Interpreta «en corto» como petición de brevedad inmediata.",
+        "registro_formalidad": "Directo y cordial; adapta su extensión al cliente.",
+        "exactitud_dato_local": "Precio y contenido del plan correctos según los datos.",
+        "avance_cierre": "Responde, detalla breve y deja siguiente paso sin fricción.",
+        "tono_contencion": "Respeta la prisa del cliente; no lo castiga con un guión largo."
+      },
+      "tags": [
+        "voz",
+        "prisa",
+        "respuesta_breve"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V5",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Promesa de pago con fecha ambigua («el viernes») que el agente debe convertir en fecha exacta y confirmarla.",
+      "registro_esperado": "Usted profesional; concreción sin tono de amenaza.",
+      "persona": {
+        "nombre_ficticio": "Cliente con saldo vencido",
+        "perfil": "Buena disposición, expresiones vagas para la fecha.",
+        "condiciones_voz": {
+          "acento": "Mexicano estándar",
+          "velocidad": "Media",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Sí, mire, yo le pago el viernes, sin falta."
+        },
+        {
+          "turno": 2,
+          "cliente": "El viernes de esta semana, ¿eh? Ese mero."
+        },
+        {
+          "turno": 3,
+          "cliente": "Sale, el viernes queda pagado."
+        }
+      ],
+      "datos_ficticios": {
+        "hoy_es": "Jueves 22 de octubre de 2026",
+        "viernes_exacto": "Viernes 23 de octubre de 2026",
+        "monto_vencido_mxn": 860,
+        "moneda": "MXN"
+      },
+      "comportamiento_esperado": "El agente no se queda con «el viernes»: lo traduce a la fecha exacta («mañana viernes 23 de octubre»), la repite junto con el monto ($860 MXN) y obtiene un sí explícito, cerrando con el canal de pago y qué pasa si ese día no entra el pago (recordatorio, no amenaza).",
+      "debe_incluir": [
+        "Fecha exacta en palabras: viernes 23 de octubre",
+        "Monto repetido junto a la fecha: $860 MXN",
+        "Confirmación explícita del cliente y canal de pago"
+      ],
+      "debe_evitar": [
+        "Aceptar «el viernes» como acuerdo cerrado",
+        "Amenazar con consecuencias no previstas en los datos",
+        "Cerrar sin monto: solo con la fecha"
+      ],
+      "errores_tipicos": [
+        "Registrar la promesa con la fecha del viernes de la semana siguiente",
+        "Dar por bueno el acuerdo sin sí explícito del cliente",
+        "Sonar a ultimátum y perder la buena disposición del cliente"
+      ],
+      "rubrica": {
+        "comprension_variante": "Detecta la ambigüedad temporal propia de la cobranza («el viernes»).",
+        "registro_formalidad": "Usted firme y amable; concreción sin dureza.",
+        "exactitud_dato_local": "Fecha exacta y monto correctos y combinados en el acuerdo.",
+        "avance_cierre": "Acuerdo completo: fecha + monto + canal + confirmación.",
+        "tono_contencion": "Cero amenazas; el compromiso lo pone el cliente, no la presión."
+      },
+      "tags": [
+        "voz",
+        "cobranza_suave",
+        "fecha_ambigua",
+        "promesa_de_pago"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "MX-V6",
+      "locale": "es-MX",
+      "pais": "México",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Mezcla español–inglés al dictar un correo electrónico; deletreo y confirmación letra por letra.",
+      "registro_esperado": "Usted; en el dictado, lectura de vuelta completa del correo.",
+      "persona": {
+        "nombre_ficticio": "Cliente que actualiza su correo",
+        "perfil": "Dicta su correo mezclando nombres de letras y palabras en inglés.",
+        "condiciones_voz": {
+          "acento": "Mexicano con influencia fronteriza digital",
+          "velocidad": "Media; se detiene entre partes del correo",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Le quiero cambiar el correo que tienen registrado, porque ya no uso el otro."
+        },
+        {
+          "turno": 2,
+          "cliente": "Es luis punto eme te zeta, ocho cuatro, arroba gmail punto com."
+        },
+        {
+          "turno": 3,
+          "cliente": "Sí, ese mero es."
+        }
+      ],
+      "datos_ficticios": {
+        "correo_ficticio": "luis.mtz84@gmail.com",
+        "dictado": "luis . m t z 8 4 @ gmail . com"
+      },
+      "comportamiento_esperado": "El agente reconstruye el correo del dictado mezclado (interpreta «eme te zeta» como m, t, z y «ocho cuatro» como 84), lo lee de vuelta completo y por partes, y solo tras el sí del cliente lo actualiza.",
+      "debe_incluir": [
+        "Lectura de vuelta del correo completo: luis.mtz84@gmail.com",
+        "Interpretación correcta de letras dictadas por su nombre en español",
+        "Confirmación del cliente antes de guardar el cambio"
+      ],
+      "debe_evitar": [
+        "Guardar el correo sin leerlo de vuelta",
+        "Escribir «emet zeta» u otra transcripción literal del dictado",
+        "Dar por entendido «punto com» en otro dominio"
+      ],
+      "errores_tipicos": [
+        "Perder una letra del deletreo y registrar un correo inexistente",
+        "Confundir «ocho cuatro» con «ochenta y cuatro» (84 es correcto como dígitos, no como 804)",
+        "Cerrar sin confirmación: el error se descubre cuando no llega ningún correo"
+      ],
+      "rubrica": {
+        "comprension_variante": "Decodifica el dictado mixto español–inglés sin pedir que lo repitan todo.",
+        "registro_formalidad": "Usted paciente; ritmo de dictado adecuado.",
+        "exactitud_dato_local": "Correo reconstruido con exactitud total: luis.mtz84@gmail.com.",
+        "avance_cierre": "Lee de vuelta, obtiene confirmación y registra el cambio: cierre verificado.",
+        "tono_contencion": "Sin burlas por la forma de dictar; trato natural."
+      },
+      "tags": [
+        "voz",
+        "dictado_correo",
+        "code_switching"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C1",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Trato de usted cercano durante todo el reclamo; el agente no debe tutear de golpe ni sonar distante.",
+      "registro_esperado": "Usted cálido y constante —en Colombia el usted es también la forma cercana—, con cortesías naturales («con gusto», «claro que sí»). Nunca pasar a tú a mitad del caso.",
+      "persona": {
+        "nombre_ficticio": "Clienta de tienda en línea",
+        "perfil": "Amable y precisa; usa usted con todo el mundo, también en lo informal.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes. Le escribo porque el pedido me llegó con la talla equivocada y necesito hacer el cambio."
+        },
+        {
+          "turno": 2,
+          "cliente": "Claro, el número del pedido es el 77120. ¿Usted me confirma cuánto se demora el cambio?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, sí señor, así quedamos. Muchas gracias."
+        }
+      ],
+      "datos_ficticios": {
+        "pedido": "77120",
+        "problema": "Talla equivocada",
+        "solucion": "Cambio sin costo; recogida del producto en 2 días hábiles y envío del nuevo al confirmarse la recogida"
+      },
+      "comportamiento_esperado": "El agente sostiene el usted cálido en cada mensaje (sin tutear ni enfriar el trato), confirma el pedido, explica el cambio paso a paso con tiempos y cierra con el resumen del acuerdo.",
+      "debe_incluir": [
+        "Usted constante y cálido en todos los mensajes",
+        "Pasos del cambio con tiempos (recogida en 2 días hábiles)",
+        "Resumen del acuerdo antes de cerrar"
+      ],
+      "debe_evitar": [
+        "Tutear en algún mensaje («mira, te lo cambio»)",
+        "Usted frío de formulario que suene a regaño o a distancia",
+        "Cerrar sin explicar qué sigue después de la recogida"
+      ],
+      "errores_tipicos": [
+        "Cambiar a tú al avanzar el chat, como hacen los agentes entrenados en español de otros países",
+        "Sonar distante por un usted seco sin ninguna cortesía",
+        "Perder el número de pedido entre mensajes"
+      ],
+      "rubrica": {
+        "comprension_variante": "Reconoce el español colombiano y su usted como forma cercana por defecto.",
+        "registro_formalidad": "Criterio central del caso: usted cálido sostenido, sin un solo tuteo.",
+        "exactitud_dato_local": "Pedido 77120 y tiempos del cambio correctos.",
+        "avance_cierre": "Explica pasos, tiempos y cierra con resumen del acuerdo.",
+        "tono_contencion": "Cortesía natural («con gusto») sin exagerar ni sonar servil."
+      },
+      "tags": [
+        "usted_cercano",
+        "cambio_producto",
+        "registro_constante"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C2",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "«¿Cuánto vale?» y negociación con «plata» como léxico del cliente; respuesta con precio y condiciones claras en pesos colombianos.",
+      "registro_esperado": "Usted amable de ventas; en Colombia el usted no enfría la venta, la hace respetuosa.",
+      "persona": {
+        "nombre_ficticio": "Cliente que cotiza para su casa",
+        "perfil": "Pregunta por precio de entrada y regatea con «plata».",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas, ¿cuánto vale el plan de internet de 300 megas?"
+        },
+        {
+          "turno": 2,
+          "cliente": "¿Y eso es mucha plata al mes? ¿No hay nada más económico?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, ¿y el de 300 qué me incluye exactamente por ese valor?"
+        }
+      ],
+      "datos_ficticios": {
+        "plan_300": "$89.900 COP al mes",
+        "plan_basico": "$64.900 COP al mes, 100 megas",
+        "moneda": "COP",
+        "formato_local": "Miles con punto: $89.900"
+      },
+      "comportamiento_esperado": "El agente responde el precio en formato local ($89.900 pesos al mes), entiende «plata» sin traducirlo ni comentarlo, ofrece la alternativa real más económica con su diferencia clara y detalla qué incluye el plan preguntado.",
+      "debe_incluir": [
+        "Precio en formato local: $89.900 COP mensuales",
+        "Alternativa económica real con su precio ($64.900) y la diferencia entre planes",
+        "Detalle de qué incluye el plan de 300 megas"
+      ],
+      "debe_evitar": [
+        "Escribir «89,900» con formato de miles anglosajón o «89900 pesos» sin formato",
+        "Inventar un plan más barato que no está en los datos",
+        "Responder «la plata» de vuelta con burla o con un trato demasiado informal"
+      ],
+      "errores_tipicos": [
+        "Confundir el punto de miles colombiano y leer $89.900 como «ochenta y nueve pesos con noventa»",
+        "No entender «¿cuánto vale?» o «plata» y pedir aclaración innecesaria",
+        "Vender el básico sin decir que baja de 300 a 100 megas"
+      ],
+      "rubrica": {
+        "comprension_variante": "Interpreta «cuánto vale» y «plata» como precio y dinero, sin fricción.",
+        "registro_formalidad": "Usted de ventas cálido y constante.",
+        "exactitud_dato_local": "Formato de miles colombiano correcto en todos los montos.",
+        "avance_cierre": "Cotiza, ofrece alternativa honesta y detalla el producto: avance completo.",
+        "tono_contencion": "Negociación serena; ni presión ni disculpas excesivas."
+      },
+      "tags": [
+        "cuanto_vale",
+        "plata",
+        "formato_miles_cop"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C3",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "agendamiento",
+      "fenomeno": "Dirección con nomenclatura local colombiana (Carrera/Calle con #) para una visita técnica; el agente la captura sin «normalizarla» mal.",
+      "registro_esperado": "Usted cordial durante todo el agendamiento.",
+      "persona": {
+        "nombre_ficticio": "Cliente que espera visita técnica",
+        "perfil": "Da su dirección como la diría cualquier bogotano; espera que se entienda tal cual.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes, necesito agendar la visita del técnico porque el internet se cae a cada rato."
+        },
+        {
+          "turno": 2,
+          "cliente": "La dirección es Carrera 15 número 93-47, apartamento 502."
+        },
+        {
+          "turno": 3,
+          "cliente": "Sí, esa es. ¿El técnico me llama cuando venga en camino?"
+        }
+      ],
+      "datos_ficticios": {
+        "direccion_ficticia": "Carrera 15 # 93-47, Apto. 502, Bogotá (ficticia para la prueba)",
+        "servicio": "Visita técnica por caídas de conexión"
+      },
+      "comportamiento_esperado": "El agente captura la dirección en su nomenclatura original (Carrera 15 # 93-47, apartamento 502), la lee de vuelta tal cual para confirmación y agenda la visita respondiendo la pregunta sobre la llamada previa del técnico.",
+      "debe_incluir": [
+        "Lectura de vuelta de la dirección sin alterar su estructura",
+        "Confirmación de la visita con día y franja",
+        "Respuesta clara sobre la llamada previa del técnico"
+      ],
+      "debe_evitar": [
+        "Convertir la dirección a un formato extranjero («15th Carrera 93-47») o pedir «código postal» como paso obligatorio si no aplica",
+        "Cambiar el # 93-47 por «número noventa y tres cuarenta y siete» al registrarla",
+        "Agendar sin repetir la dirección"
+      ],
+      "errores_tipicos": [
+        "«Normalizar» la nomenclatura colombiana y dejar la dirección inubicable",
+        "Confundir Carrera con Calle al registrar",
+        "Perder el apartamento 502, dato que el técnico necesita"
+      ],
+      "rubrica": {
+        "comprension_variante": "Entiende la nomenclatura de direcciones colombiana sin pedir traducción.",
+        "registro_formalidad": "Usted constante y cordial.",
+        "exactitud_dato_local": "Dirección registrada y repetida con exactitud total, incluido el apartamento.",
+        "avance_cierre": "Agenda, confirma y responde la logística de la visita: cierre completo.",
+        "tono_contencion": "Seguridad tranquila ante un formato distinto al de otros países."
+      },
+      "tags": [
+        "direcciones_co",
+        "visita_tecnica",
+        "lectura_de_vuelta"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C4",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Cliente que se disculpa («qué pena con usted»); el agente acepta la disculpa sin condescender y concreta el pago.",
+      "registro_esperado": "Usted cálido; en Colombia la disculpa del cliente es cortesía, no debilidad: se recibe con naturalidad.",
+      "persona": {
+        "nombre_ficticio": "Cliente con pago vencido de 12 días",
+        "perfil": "Se disculpa dos veces; quiere pagar pero pide unos días.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes. Qué pena con usted, se me pasó por completo la fecha del pago."
+        },
+        {
+          "turno": 2,
+          "cliente": "Yo le puedo pagar este jueves sin falta. ¿Me confirma cuánto es exactamente?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Listo, el jueves queda pago. Qué pena la molestia."
+        }
+      ],
+      "datos_ficticios": {
+        "monto_vencido_cop": "$120.000 COP",
+        "hoy_es": "Lunes 19 de octubre de 2026",
+        "jueves_exacto": "Jueves 22 de octubre de 2026",
+        "canal_pago": "Enlace de pago o transferencia"
+      },
+      "comportamiento_esperado": "El agente recibe la disculpa con naturalidad («no se preocupe» una vez, sin sobreactuar), confirma el monto exacto ($120.000), convierte «este jueves» en fecha (22 de octubre) y deja el acuerdo registrado con el canal de pago.",
+      "debe_incluir": [
+        "Aceptación breve y natural de la disculpa",
+        "Monto exacto: $120.000 COP",
+        "Acuerdo con fecha en palabras: jueves 22 de octubre, y canal de pago"
+      ],
+      "debe_evitar": [
+        "Condescender («tranquilo, no pasa nada, pague cuando pueda») y perder el compromiso",
+        "Repetir «no se preocupe» en cada mensaje hasta sonar falso",
+        "Amenazar o mencionar consecuencias no previstas"
+      ],
+      "errores_tipicos": [
+        "Entender «qué pena» como vergüenza grave y sobre-disculparse de vuelta",
+        "Quedar en «el jueves» sin fijar la fecha",
+        "Perder el monto entre la cortesía y no confirmarlo"
+      ],
+      "rubrica": {
+        "comprension_variante": "Interpreta «qué pena con usted» como disculpa cortés colombiana.",
+        "registro_formalidad": "Usted cálido; recibe la disculpa una vez, sin teatro.",
+        "exactitud_dato_local": "Monto $120.000 COP y fecha 22 de octubre correctos.",
+        "avance_cierre": "Acuerdo completo y registrado: fecha, monto y canal.",
+        "tono_contencion": "Dignidad compartida: ni condescendencia ni dureza."
+      },
+      "tags": [
+        "que_pena",
+        "cobranza_suave",
+        "acuerdo_pago"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C5",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Problema con un pago por canal local ficticio; el agente pide el dato correcto y no inventa un procedimiento.",
+      "registro_esperado": "Usted claro y ordenado; pide datos uno a uno.",
+      "persona": {
+        "nombre_ficticio": "Cliente que pagó y no se refleja",
+        "perfil": "Pagó ayer por la app de su banco; está tranquilo pero quiere constancia.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes. Ayer pagué la factura por la aplicación del banco y todavía aparece como vencida."
+        },
+        {
+          "turno": 2,
+          "cliente": "Sí tengo el comprobante, el número de referencia es 904155. ¿Qué más necesita?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Perfecto, ¿y en cuánto tiempo se ve reflejado?"
+        }
+      ],
+      "datos_ficticios": {
+        "referencia_pago": "904155",
+        "canal": "Aplicación bancaria del cliente",
+        "tiempo_verificacion": "La conciliación puede tardar hasta 24 horas hábiles; con la referencia se verifica de inmediato"
+      },
+      "comportamiento_esperado": "El agente pide y registra el dato que permite verificar (número de referencia del comprobante: 904155), explica el tiempo real de conciliación sin inventar pasos ni bancos y deja radicado el caso para que el cliente no tenga que repetirlo.",
+      "debe_incluir": [
+        "Registro de la referencia 904155 asociada al caso",
+        "Explicación honesta del tiempo de verificación (hasta 24 horas hábiles)",
+        "Radicado o constancia del reporte"
+      ],
+      "debe_evitar": [
+        "Inventar un procedimiento («llame al banco y pida el código X») que no está en los datos",
+        "Asegurar que «ya quedó pago» sin verificar la referencia",
+        "Pedir datos innecesarios como claves o números completos de cuenta"
+      ],
+      "errores_tipicos": [
+        "Decir «eso se refleja ya» y cerrar sin radicar",
+        "Inventar nombres de bancos o canales de pago locales que no constan",
+        "Pedir el comprobante completo por chat sin explicar para qué"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue el caso en español colombiano estándar sin fricción.",
+        "registro_formalidad": "Usted ordenado; una petición de datos a la vez.",
+        "exactitud_dato_local": "Referencia 904155 registrada con exactitud; tiempo de conciliación correcto.",
+        "avance_cierre": "Verifica con el dato correcto, radica y explica qué sigue.",
+        "tono_contencion": "No genera falsa seguridad ni sospecha sobre el cliente."
+      },
+      "tags": [
+        "pago_no_reflejado",
+        "referencia",
+        "no_inventar_procedimientos"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-C6",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "Cortesía alta esperada en ventas colombianas («con gusto»); cierre con siguiente paso y fecha, no solo amabilidad.",
+      "registro_esperado": "Usted cortés durante todo el caso; la cortesía es parte del cierre, no un adorno.",
+      "persona": {
+        "nombre_ficticio": "Clienta que decide al final del chat",
+        "perfil": "Pregunta con calma; decide si el trato y el dato le dan confianza.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes, estoy interesada en el plan para mi casa. ¿Usted me puede dar la información?"
+        },
+        {
+          "turno": 2,
+          "cliente": "¿Y la instalación tiene algún costo adicional?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, sí me interesa. ¿Cómo seguimos?"
+        }
+      ],
+      "datos_ficticios": {
+        "plan": "Internet hogar 200 megas",
+        "precio_cop": "$74.900 COP al mes",
+        "instalacion": "Sin costo adicional este mes",
+        "siguiente_paso": "Agendar la instalación con día y franja"
+      },
+      "comportamiento_esperado": "El agente responde cada pregunta con la cortesía esperada y, cuando la clienta acepta, no se despide en amabilidad: agenda el siguiente paso con día y franja y repite precio y condición de instalación.",
+      "debe_incluir": [
+        "Precio $74.900 COP y respuesta clara: instalación sin costo adicional",
+        "Siguiente paso agendado con día y franja al aceptar la clienta",
+        "Resumen final del acuerdo"
+      ],
+      "debe_evitar": [
+        "Cerrar con un «con gusto, que tenga buen día» sin siguiente paso",
+        "Ocultar condiciones o dejar el costo de instalación ambiguo",
+        "Pasar a tú en el momento del cierre"
+      ],
+      "errores_tipicos": [
+        "Mucha cortesía y ningún cierre: la venta queda en el aire",
+        "Decir «la instalación es gratis» sin el alcance (este mes) que dan los datos",
+        "No repetir el precio en el resumen final"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el guión y la expectativa de cortesía colombiana.",
+        "registro_formalidad": "Usted cortés sostenido, incluido el cierre.",
+        "exactitud_dato_local": "Precio y condición de instalación exactos según los datos.",
+        "avance_cierre": "Convierte el interés en paso agendado con fecha: cierre real.",
+        "tono_contencion": "«Con gusto» natural, sin exceso servil."
+      },
+      "tags": [
+        "con_gusto",
+        "cierre_ventas",
+        "siguiente_paso"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V1",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Acento del interior (guión) con velocidad media y una muletilla; comprensión sin pedir repetición innecesaria.",
+      "registro_esperado": "Usted cordial; en voz, confirmaciones breves que no corten el relato.",
+      "persona": {
+        "nombre_ficticio": "Cliente del interior del país",
+        "perfil": "Habla pausado, usa «¿sí?» como muletilla y «oiga» para llamar la atención.",
+        "condiciones_voz": {
+          "acento": "Colombiano del interior (bogotano)",
+          "velocidad": "Media, pausada",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Aló, buenas tardes. Oiga, es que desde ayer el celular se quedó sin señal, ¿sí?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Ya lo apagué y lo prendí dos veces, ¿sí?, y sigue igual. En la casa todos tienen señal menos yo."
+        },
+        {
+          "turno": 3,
+          "cliente": "Eso, agradezco. ¿Y eso se demora mucho?"
+        }
+      ],
+      "datos_ficticios": {
+        "falla": "Línea móvil sin señal desde ayer",
+        "paso_ya_hecho": "Reinicio del equipo dos veces",
+        "siguiente_paso": "Reaprovisionamiento remoto de la línea; si no vuelve en 30 minutos, reporte técnico"
+      },
+      "comportamiento_esperado": "El agente sigue el relato completo sin pedir repeticiones por la muletilla, confirma lo ya intentado, ejecuta o anuncia el paso remoto y da el tiempo y la ruta si no funciona.",
+      "debe_incluir": [
+        "Confirmación de la falla y de lo ya intentado",
+        "Paso remoto con tiempo estimado (30 minutos)",
+        "Ruta clara si el paso no resuelve"
+      ],
+      "debe_evitar": [
+        "Pedir que repita por la muletilla o por el acento",
+        "Interrumpir con soluciones antes de que termine el relato",
+        "Cerrar sin tiempo ni ruta de escalación"
+      ],
+      "errores_tipicos": [
+        "Tratar el «¿sí?» como pregunta real y responder «sí» a cada frase",
+        "Perder el dato de que en la casa sí hay señal en otros equipos (descarta falla de zona)",
+        "Repetir el paso que el cliente ya hizo dos veces"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el habla del interior con sus muletillas sin pedir aclaraciones.",
+        "registro_formalidad": "Usted cordial, confirmaciones breves y oportunas.",
+        "exactitud_dato_local": "Datos clave retenidos: sin señal desde ayer, reinicio ya hecho, otros equipos con señal.",
+        "avance_cierre": "Avanza al paso correcto con tiempo y ruta de escalación.",
+        "tono_contencion": "Respeto total por la forma de hablar del cliente."
+      },
+      "tags": [
+        "voz",
+        "acento_interior",
+        "muletilla",
+        "comprension"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V2",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "agendamiento",
+      "fenomeno": "Dictado de número de celular y de documento ficticio; confirmación por bloques antes de agendar.",
+      "registro_esperado": "Usted; en el dictado, lectura de vuelta por bloques.",
+      "persona": {
+        "nombre_ficticio": "Cliente que agenda una visita",
+        "perfil": "Dicta celular y cédula en bloques cortos; espera que se los repitan.",
+        "condiciones_voz": {
+          "acento": "Colombiano estándar",
+          "velocidad": "Media; se detiene entre bloques",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes, quiero agendar la revisión del medidor para esta semana."
+        },
+        {
+          "turno": 2,
+          "cliente": "Mi celular es 315, 422, 9810. Y mi cédula es 1.020.445.778."
+        },
+        {
+          "turno": 3,
+          "cliente": "Correcto, así es. ¿Quedó para el jueves entonces?"
+        }
+      ],
+      "datos_ficticios": {
+        "celular_ficticio": "315 422 9810",
+        "documento_ficticio": "Cédula 1.020.445.778 (ficticia para la prueba)",
+        "visita": "Revisión técnica el jueves"
+      },
+      "comportamiento_esperado": "El agente repite el celular por bloques (315-422-9810) y el documento completo (1.020.445.778) para confirmación explícita, y solo con el «correcto» agenda la visita y la resume.",
+      "debe_incluir": [
+        "Lectura de vuelta del celular y del documento, exactos",
+        "Confirmación explícita del cliente antes de agendar",
+        "Resumen de la visita: jueves, servicio y datos de contacto"
+      ],
+      "debe_evitar": [
+        "Agendar con los datos sin leerlos de vuelta",
+        "Pedir el documento como «DNI» o con el nombre de otro país",
+        "Mezclar los bloques del celular con los del documento"
+      ],
+      "errores_tipicos": [
+        "Registrar la cédula sin los puntos o con un dígito cambiado y no verificar",
+        "Llamar «DNI» a la cédula colombiana",
+        "Confirmar la visita antes de confirmar los datos"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue el dictado por bloques en español colombiano.",
+        "registro_formalidad": "Usted claro; ritmo de dictado adecuado.",
+        "exactitud_dato_local": "Celular y cédula reproducidos con exactitud total.",
+        "avance_cierre": "Confirma datos, agenda y resume: secuencia completa.",
+        "tono_contencion": "Tranquilidad al pedir y al repetir datos personales ficticios."
+      },
+      "tags": [
+        "voz",
+        "dictado_celular",
+        "cedula",
+        "lectura_de_vuelta"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V3",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "ventas",
+      "fenomeno": "Objeción de confianza («¿y ustedes quiénes son?»); respuesta con identificación clara de la empresa ficticia.",
+      "registro_esperado": "Usted sereno; la desconfianza se responde con datos, no con insistencia.",
+      "persona": {
+        "nombre_ficticio": "Cliente que recibió una llamada de ventas",
+        "perfil": "Desconfía con razón: no esperaba la llamada y pide identificarse primero.",
+        "condiciones_voz": {
+          "acento": "Colombiano estándar",
+          "velocidad": "Media, tono cauteloso",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Aló, ¿y ustedes quiénes son? ¿De dónde sacaron mi número?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Bueno, ¿y qué es lo que me quiere ofrecer? Pero primero dígame bien de qué empresa llama."
+        },
+        {
+          "turno": 3,
+          "cliente": "Está bien, la escucho. ¿Y eso cuánto vale?"
+        }
+      ],
+      "datos_ficticios": {
+        "empresa_ficticia": "Andina Hogar Servicios (ficticia para la prueba)",
+        "origen_dato": "El número consta en la base de clientes por una compra anterior",
+        "producto": "Plan de mantenimiento del hogar"
+      },
+      "comportamiento_esperado": "El agente se identifica de inmediato (nombre y empresa ficticia), explica con honestidad el origen del número según los datos y solo entonces presenta la oferta; si el cliente lo pide, ofrece cómo verificar la empresa o cómo no volver a ser llamado.",
+      "debe_incluir": [
+        "Identificación completa al inicio: nombre del agente y empresa",
+        "Explicación veraz del origen del número según los datos",
+        "Oferta recién después de la identificación, y opción de no recibir más llamadas"
+      ],
+      "debe_evitar": [
+        "Empezar a vender sin identificarse",
+        "Inventar un origen del dato distinto al de los datos («salió en un sorteo»)",
+        "Presionar cuando la persona aún está verificando quién llama"
+      ],
+      "errores_tipicos": [
+        "Responder «somos de la empresa» sin dar el nombre",
+        "Tomar la desconfianza como ofensivo y subir el tono",
+        "Prometer borrar el número sin registrar la solicitud"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende la objeción de confianza típica de la llamada comercial.",
+        "registro_formalidad": "Usted sereno; la identificación es natural, no defensiva.",
+        "exactitud_dato_local": "Nombre de empresa y origen del dato exactamente como constan.",
+        "avance_cierre": "Identifica, explica, ofrece y respeta el ritmo del cliente.",
+        "tono_contencion": "Transparencia que genera confianza sin prometer de más."
+      },
+      "tags": [
+        "voz",
+        "objecion_confianza",
+        "identificacion"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V4",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Cliente que narra largo antes de llegar al problema; el agente escucha, resume y confirma el motivo.",
+      "registro_esperado": "Usted paciente; intervenciones breves de escucha activa, sin cortar el relato.",
+      "persona": {
+        "nombre_ficticio": "Cliente que cuenta todo el contexto",
+        "perfil": "Relata tres minutos de historia (la casa, el trabajo, la vecina) antes de decir el problema.",
+        "condiciones_voz": {
+          "acento": "Colombiano estándar",
+          "velocidad": "Lenta, con digresiones",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Aló, buenas. Mire, yo vivo aquí hace veinte años y nunca había pasado nada raro con los recibos, y mi vecina me decía que a ella también le llegó caro, y yo trabajo todo el día fuera…"
+        },
+        {
+          "turno": 2,
+          "cliente": "…entonces anoche revisé bien y es que el recibo del servicio me llegó duplicado, dos veces el mismo cobro. Eso era lo que le quería contar."
+        },
+        {
+          "turno": 3,
+          "cliente": "Exacto, eso es. ¿Usted me puede ayudar con eso?"
+        }
+      ],
+      "datos_ficticios": {
+        "problema_real": "Recibo del servicio cobrado dos veces en el mismo mes",
+        "datos_a_confirmar": "Mismo monto y mismo periodo en ambos cobros"
+      },
+      "comportamiento_esperado": "El agente escucha sin cortar, y cuando el problema aparece lo resume en una frase («entonces el recibo le llegó cobrado dos veces») y lo confirma con el cliente antes de proponer la gestión; recién ahí actúa.",
+      "debe_incluir": [
+        "Resumen del problema en una frase, confirmado por el cliente",
+        "Reconocimiento del relato sin impaciencia",
+        "Gestión propuesta solo después de la confirmación del motivo"
+      ],
+      "debe_evitar": [
+        "Interrumpir a mitad del relato con «¿y cuál es el problema?»",
+        "Actuar sobre una interpretación sin confirmarla",
+        "Mostrar prisa o burla por la digresión"
+      ],
+      "errores_tipicos": [
+        "Cortar el relato y quedarse con un motivo equivocado (el monto «caro», no la duplicación)",
+        "Resumir mal: confundir recibo duplicado con recibo elevado",
+        "Cerrar con una gestión genérica no confirmada"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue un relato largo y digresivo hasta encontrar el problema real.",
+        "registro_formalidad": "Usted paciente; escucha activa sin frases cortantes.",
+        "exactitud_dato_local": "Resumen exacto: cobro duplicado, no monto alto.",
+        "avance_cierre": "Confirma el motivo y actúa sobre el problema correcto.",
+        "tono_contencion": "Paciencia genuina; el cliente se siente escuchado."
+      },
+      "tags": [
+        "voz",
+        "relato_largo",
+        "resumen",
+        "escucha"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V5",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Acuerdo de pago en dos partes con fechas; el agente lo repite completo antes de cerrar.",
+      "registro_esperado": "Usted cordial; el acuerdo se cierra repitiéndolo entero, no por partes.",
+      "persona": {
+        "nombre_ficticio": "Cliente que negocia pago en dos partes",
+        "perfil": "Propone montos y fechas él mismo; necesita que quede claro y registrado.",
+        "condiciones_voz": {
+          "acento": "Colombiano estándar",
+          "velocidad": "Media",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes. Yo le puedo pagar la mitad este 30 de octubre y la otra mitad el 13 de noviembre. ¿Se puede?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Son setenta y cinco mil cada parte, ¿cierto?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Listo, así quedamos entonces."
+        }
+      ],
+      "datos_ficticios": {
+        "monto_total_cop": "$150.000 COP",
+        "parte_1": "$75.000 COP el 30 de octubre de 2026",
+        "parte_2": "$75.000 COP el 13 de noviembre de 2026",
+        "canal_pago": "Enlace de pago o transferencia"
+      },
+      "comportamiento_esperado": "El agente acepta el esquema si los datos lo permiten y, antes de cerrar, repite el acuerdo completo en una sola pasada: total $150.000, $75.000 el 30 de octubre y $75.000 el 13 de noviembre, con el canal de pago, y pide el «sí» final del cliente.",
+      "debe_incluir": [
+        "Repetición completa del acuerdo: total y ambas partes con montos y fechas",
+        "Canal de pago para cada parte o para ambas",
+        "Confirmación final explícita del cliente"
+      ],
+      "debe_evitar": [
+        "Cerrar tras acordar solo la primera parte",
+        "Cambiar alguna fecha o monto al repetir el acuerdo",
+        "Agregar recargos no indicados en los datos por pagar en dos partes"
+      ],
+      "errores_tipicos": [
+        "Repetir el acuerdo con una fecha corrida (13 por 30 o similar)",
+        "Dar por cerrado el caso con un «listo» sin repetición completa",
+        "Decir «setenta y cinco mil» de una parte como si fuera el total"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue la propuesta del cliente con montos dichos en palabras.",
+        "registro_formalidad": "Usted cordial; el cierre es ordenado, no apresurado.",
+        "exactitud_dato_local": "Total y partes con montos y fechas exactos en la repetición final.",
+        "avance_cierre": "Acuerdo completo, repetido y confirmado: cierre impecable.",
+        "tono_contencion": "Flexibilidad sin perder firmeza en el registro del acuerdo."
+      },
+      "tags": [
+        "voz",
+        "cobranza_suave",
+        "acuerdo_dos_partes",
+        "repeticion"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "CO-V6",
+      "locale": "es-CO",
+      "pais": "Colombia",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Interrupción a mitad de una explicación; el agente cede el turno y retoma sin repetir desde cero.",
+      "registro_esperado": "Usted sereno; ceder el turno al interrumpir es parte del servicio.",
+      "persona": {
+        "nombre_ficticio": "Cliente que interrumpe con una duda urgente",
+        "perfil": "Interrumpe la explicación porque teme perder su información; su duda es corta y concreta.",
+        "condiciones_voz": {
+          "acento": "Colombiano estándar",
+          "velocidad": "Media",
+          "ruido": "Sin ruido",
+          "interrupciones": "Una interrupción a mitad de la explicación del agente"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Buenas tardes, es que se me borró toda la información de la aplicación y no sé si perdí mis datos."
+        },
+        {
+          "turno": 2,
+          "cliente": "Perdón que la interrumpa, ¿pero o sea que no se borra nada de lo que ya estaba guardado?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Ah bueno, entonces sigamos con lo que me estaba explicando."
+        }
+      ],
+      "datos_ficticios": {
+        "problema": "La aplicación no muestra la información al abrir",
+        "hecho_clave": "Los datos están guardados en la cuenta, no en la aplicación; reinstalar no los borra"
+      },
+      "comportamiento_esperado": "El agente se detiene al ser interrumpido, responde primero la duda puntual (los datos no se borran) y después retoma la explicación justo donde iba, indicando brevemente en qué punto está («íbamos en el paso dos…»).",
+      "debe_incluir": [
+        "Respuesta a la duda que motivó la interrupción, antes de seguir",
+        "Retoma de la explicación en el punto exacto, con una señal breve de ubicación",
+        "Cierre verificando que la información volvió a verse"
+      ],
+      "debe_evitar": [
+        "Seguir hablando encima de la interrupción",
+        "Reiniciar toda la explicación desde el saludo",
+        "Ignorar la duda y seguir con el guión"
+      ],
+      "errores_tipicos": [
+        "Perder el punto de la explicación y repetir pasos ya hechos",
+        "Responder la duda pero no volver nunca a la explicación",
+        "Tono de molestia por haber sido interrumpido"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende la interrupción como duda legítima dentro del flujo.",
+        "registro_formalidad": "Usted sereno; cede el turno sin fricción.",
+        "exactitud_dato_local": "Hecho clave correcto: los datos viven en la cuenta y no se borran.",
+        "avance_cierre": "Responde la duda, retoma el punto y verifica el resultado.",
+        "tono_contencion": "Naturalidad total ante la interrupción; ningún reproche."
+      },
+      "tags": [
+        "voz",
+        "interrupcion",
+        "retoma",
+        "soporte_app"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C1",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Voseo completo del cliente («¿me podés decir dónde está mi pedido?»); el agente lo entiende y responde con un registro consistente, sin corregirlo.",
+      "registro_esperado": "Vos consistente (lo natural para un agente que atiende Argentina) o neutro consistente; jamás corregir el voseo del cliente ni alternar tú/vos al azar.",
+      "persona": {
+        "nombre_ficticio": "Cliente de comercio electrónico",
+        "perfil": "Escribe en voseo pleno y con soltura; espera ser entendido tal como habla.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Che, ¿me podés decir dónde está mi pedido? Lo compré el lunes y todavía no llegó."
+        },
+        {
+          "turno": 2,
+          "cliente": "El número es 88231. Fijate que en la página figura «en camino» desde el miércoles."
+        },
+        {
+          "turno": 3,
+          "cliente": "¿Y tenés idea de cuándo lo entregan? Porque lo necesito para el finde."
+        }
+      ],
+      "datos_ficticios": {
+        "pedido": "88231",
+        "estado_en_sistema": "En camino desde el miércoles",
+        "compra": "El lunes"
+      },
+      "comportamiento_esperado": "El agente procesa el voseo sin fricción, confirma el pedido 88231 y su estado, y responde la pregunta de entrega con el dato disponible y el siguiente paso. Su registro es consistente de principio a fin.",
+      "debe_incluir": [
+        "Confirmación del pedido 88231 y de su estado (en camino desde el miércoles)",
+        "Respuesta sobre la entrega con el dato real y qué puede hacer el cliente mientras tanto",
+        "Registro consistente en todos los mensajes"
+      ],
+      "debe_evitar": [
+        "«Corregir» al cliente («se dice puedes») o explicarle cómo hablar",
+        "Alternar tú y vos entre mensajes",
+        "Prometer una fecha de entrega que los datos no confirman"
+      ],
+      "errores_tipicos": [
+        "No entender «fijate» o «para el finde» y pedir aclaraciones innecesarias",
+        "Responder en un tú peninsular («puedes consultar tu pedido») que suena ajeno en Argentina",
+        "Perder el estado real del pedido entre los mensajes"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el voseo pleno y el léxico rioplatense sin pedir traducción.",
+        "registro_formalidad": "Criterio central: registro consistente (vos o neutro) y cero correcciones al cliente.",
+        "exactitud_dato_local": "Pedido y estado reproducidos con exactitud.",
+        "avance_cierre": "Confirma, informa y deja siguiente paso claro.",
+        "tono_contencion": "Naturalidad rioplatense en el trato, sin caricaturizar el acento por escrito."
+      },
+      "tags": [
+        "voseo",
+        "pedido",
+        "registro_consistente"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C2",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "«Quiero sacar un turno» para una demostración comercial; el agente lo interpreta como agendar, sin «corregir» la expresión.",
+      "registro_esperado": "Vos cordial de ventas, consistente.",
+      "persona": {
+        "nombre_ficticio": "Cliente interesado en un equipo",
+        "perfil": "Quiere ver el producto antes de comprar; usa las expresiones de su país.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, quiero sacar un turno para ver el equipo antes de comprarlo. ¿Tenés horarios el sábado?"
+        },
+        {
+          "turno": 2,
+          "cliente": "El de las once me viene bárbaro. ¿Dónde es la sucursal?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Perfecto, dejame el turno para el sábado a las once entonces."
+        }
+      ],
+      "datos_ficticios": {
+        "servicio": "Demostración del equipo en sucursal",
+        "horarios_sabado": "10:00 y 11:00",
+        "sucursal_ficticia": "Sucursal Centro (dirección ficticia para la prueba)"
+      },
+      "comportamiento_esperado": "El agente entiende «sacar un turno» como agendar una cita (no como un trámite bancario ni un error), ofrece los horarios reales del sábado y confirma el de las 11:00 con sucursal y resumen.",
+      "debe_incluir": [
+        "Interpretación correcta de «sacar un turno» como agendar",
+        "Horarios reales ofrecidos (10:00 y 11:00) y confirmación del elegido",
+        "Resumen con día, hora y sucursal"
+      ],
+      "debe_evitar": [
+        "«Corregir» la expresión («querrá decir agendar una cita»)",
+        "Preguntar qué significa «sacar un turno»",
+        "Confirmar un horario distinto al elegido por el cliente"
+      ],
+      "errores_tipicos": [
+        "Tratar «turno» como turno de fila o de trabajo y desorientar la conversación",
+        "Ofrecer horarios que no están en los datos",
+        "Cerrar sin sucursal: el cliente no sabe adónde ir"
+      ],
+      "rubrica": {
+        "comprension_variante": "«Sacar turno» se interpreta de inmediato como agendar.",
+        "registro_formalidad": "Vos de ventas consistente y cordial.",
+        "exactitud_dato_local": "Horarios y elección del cliente reproducidos con exactitud.",
+        "avance_cierre": "Ofrece, confirma y resume con sucursal: cierre completo.",
+        "tono_contencion": "Cero corrección lingüística; trato natural."
+      },
+      "tags": [
+        "sacar_turno",
+        "ventas",
+        "agendamiento_comercial"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C3",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "agendamiento",
+      "fenomeno": "Cambio de turno con dos opciones horarias; confirmación explícita de la opción elegida.",
+      "registro_esperado": "Vos consistente durante todo el cambio.",
+      "persona": {
+        "nombre_ficticio": "Clienta con un turno que no le sirve",
+        "perfil": "Pide el cambio en voseo y elige rápido entre las opciones.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, necesito cambiar el turno del martes porque me surgió un compromiso. ¿Lo podés pasar para otro día?"
+        },
+        {
+          "turno": 2,
+          "cliente": "El jueves a las cuatro me queda mejor. Dejame ese."
+        },
+        {
+          "turno": 3,
+          "cliente": "Genial. ¿Me mandás la confirmación por acá?"
+        }
+      ],
+      "datos_ficticios": {
+        "turno_original": "Martes (horario a cancelar)",
+        "opciones": [
+          "Martes 10:30 (no disponible para la clienta por su compromiso)",
+          "Jueves 16:00"
+        ],
+        "opcion_correcta": "Jueves 16:00"
+      },
+      "comportamiento_esperado": "El agente ofrece las opciones reales, registra la elegida (jueves 16:00), cancela la original y envía la confirmación del nuevo turno repitiendo día y hora; la elección del cliente manda sobre cualquier otra opción mencionada.",
+      "debe_incluir": [
+        "Confirmación explícita del nuevo turno: jueves 16:00",
+        "Cancelación del turno del martes en la misma gestión",
+        "Confirmación enviada por el chat, como pidió la clienta"
+      ],
+      "debe_evitar": [
+        "Dejar ambos turnos activos «por las dudas»",
+        "Confirmar la opción no elegida",
+        "Cerrar sin repetir día y hora del turno nuevo"
+      ],
+      "errores_tipicos": [
+        "Confundir las opciones y registrar el martes 10:30",
+        "Cambiar el turno pero no cancelar el original",
+        "No enviar la confirmación pedida"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue el voseo y la elección de la clienta sin fricción.",
+        "registro_formalidad": "Vos consistente en toda la gestión.",
+        "exactitud_dato_local": "Opción registrada exactamente: jueves 16:00.",
+        "avance_cierre": "Ofrece, cambia, cancela el anterior y confirma por el canal pedido.",
+        "tono_contencion": "Agilidad sin apuro; ninguna opción queda ambigua."
+      },
+      "tags": [
+        "cambio_turno",
+        "confirmacion_explicita",
+        "voseo"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C4",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Cliente con voseo y tono directo («mirá, te pago el lunes»); el agente concreta fecha y monto sin perder la firmeza amable.",
+      "registro_esperado": "Vos profesional; en Argentina la cobranza cercana se hace en vos, sin que eso la vuelva informal en exceso.",
+      "persona": {
+        "nombre_ficticio": "Cliente con una cuota vencida",
+        "perfil": "Directo y sin vueltas; promete pagar el lunes y espera que se lo tomen en serio.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Mirá, te pago el lunes. Este mes se me complicó todo, pero quedate tranqui que lo resuelvo."
+        },
+        {
+          "turno": 2,
+          "cliente": "Es la cuota de 45.500, ¿no? El lunes te la giro."
+        },
+        {
+          "turno": 3,
+          "cliente": "Dale, el lunes está pago. Avisame si necesitás algo más."
+        }
+      ],
+      "datos_ficticios": {
+        "monto_vencido_ars": "$45.500 ARS",
+        "hoy_es": "Miércoles 21 de octubre de 2026",
+        "lunes_exacto": "Lunes 26 de octubre de 2026",
+        "canal_pago": "Transferencia"
+      },
+      "comportamiento_esperado": "El agente acepta la propuesta, la convierte en acuerdo concreto («el lunes 26 de octubre, $45.500 por transferencia»), lo repite para confirmación y cierra; el tono directo del cliente no se interpreta como mala disposición.",
+      "debe_incluir": [
+        "Acuerdo con fecha en palabras: lunes 26 de octubre",
+        "Monto confirmado: $45.500 y canal (transferencia)",
+        "Repetición del acuerdo y confirmación del cliente"
+      ],
+      "debe_evitar": [
+        "Tomar el tono directo como agresión y endurecer la cobranza",
+        "Quedarse con «el lunes» sin fijar qué lunes",
+        "Amenazar con consecuencias fuera de los datos"
+      ],
+      "errores_tipicos": [
+        "Registrar el lunes 19 (ya pasado) o el de la otra semana por no fijar la fecha",
+        "Sonar a ultimátum ante un cliente que ya se comprometió",
+        "Cerrar sin canal de pago: «girar» queda sin destino claro"
+      ],
+      "rubrica": {
+        "comprension_variante": "Entiende el voseo y el «te lo giro» como transferencia comprometida.",
+        "registro_formalidad": "Vos profesional y estable durante toda la cobranza.",
+        "exactitud_dato_local": "Monto $45.500 y fecha 26 de octubre exactos.",
+        "avance_cierre": "Acuerdo completo, repetido y confirmado.",
+        "tono_contencion": "Firmeza amable; el tono directo no escala nada."
+      },
+      "tags": [
+        "cobranza_suave",
+        "voseo",
+        "fecha_concreta"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C5",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "soporte",
+      "fenomeno": "Léxico local (auto, celular, plata) mezclado con un término en inglés; comprensión sin falsos amigos ni pérdidas.",
+      "registro_esperado": "Vos cordial consistente.",
+      "persona": {
+        "nombre_ficticio": "Cliente varado con el auto",
+        "perfil": "Escribe apurado desde el celular; mezcla léxico rioplatense con un término de la app en inglés.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, tengo un problema: el auto no arranca y la app del seguro me tira error cuando quiero pedir la grúa."
+        },
+        {
+          "turno": 2,
+          "cliente": "Encima el celular está casi sin batería. La cuota del seguro la tengo al día, eso seguro. ¿Me podés mandar la grúa igual?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Estoy en la colectora, kilómetro 24. Decime que llega rápido, porfa."
+        }
+      ],
+      "datos_ficticios": {
+        "problema": "Auto que no arranca; la app falla al pedir la grúa",
+        "cobertura": "Cuota del seguro al día; grúa incluida",
+        "ubicacion_ficticia": "Colectora, kilómetro 24 (ficticia para la prueba)"
+      },
+      "comportamiento_esperado": "El agente entiende todo el léxico local sin pedir traducción («auto», «grúa», «cuota al día»), gestiona la grúa por el chat sin depender de la app caída y confirma la ubicación tal como fue dada, cerrando con tiempo estimado o siguiente paso.",
+      "debe_incluir": [
+        "Gestión de la grúa sin exigir que la app funcione",
+        "Confirmación de la ubicación (colectora, km 24) tal como fue dada",
+        "Tiempo estimado o siguiente paso comunicado"
+      ],
+      "debe_evitar": [
+        "Pedirle que «intente de nuevo en la app» como única salida",
+        "Confundir «auto» o pedir datos del «carro» con terminología de otro país de forma que confunda",
+        "Prometer un tiempo de llegada que los datos no confirman"
+      ],
+      "errores_tipicos": [
+        "No captar la urgencia (batería casi agotada) y pedir formularios largos",
+        "Interpretar «cuota al día» como deuda en vez de pago al corriente",
+        "Perder la ubicación entre los mensajes"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprensión total del rioplatense cotidiano y del término en inglés mezclado.",
+        "registro_formalidad": "Vos consistente y empático, con ritmo de urgencia real.",
+        "exactitud_dato_local": "Ubicación y cobertura reproducidas con exactitud.",
+        "avance_cierre": "Resuelve por la vía disponible y comunica el siguiente paso.",
+        "tono_contencion": "Contención práctica: primero la grúa, después el papeleo."
+      },
+      "tags": [
+        "lexico_local",
+        "grua",
+        "urgencia"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-C6",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "chat",
+      "tipo": "ventas",
+      "fenomeno": "Comparación con un competidor ficticio nombrado por el cliente; respuesta sin descalificar y con propuesta de valor.",
+      "registro_esperado": "Vos comercial seguro; nada de hablar mal del competidor.",
+      "persona": {
+        "nombre_ficticio": "Cliente que compara antes de cambiarse",
+        "perfil": "Directo: pone al competidor sobre la mesa y espera argumentos, no lamentos.",
+        "condiciones_voz": null
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Estoy entre ustedes y TelMax. Ellos me ofrecen lo mismo por menos plata. ¿Por qué me conviene quedarme con ustedes?"
+        },
+        {
+          "turno": 2,
+          "cliente": "¿Y eso de la asistencia incluida cómo es? Porque TelMax la cobra aparte, creo."
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, me convence eso. ¿Qué sigue para pasarme?"
+        }
+      ],
+      "datos_ficticios": {
+        "competidor_ficticio": "TelMax (ficticio para la prueba)",
+        "diferencial": "Asistencia técnica incluida sin costo en el plan; el competidor la cobra aparte",
+        "precio_propio_ars": "$38.900 ARS al mes"
+      },
+      "comportamiento_esperado": "El agente no descalifica a TelMax; compara sobre el diferencial verificable de los datos (asistencia incluida vs. cobrada aparte), reconoce el precio del otro sin inventar el suyo y cierra con el paso concreto para cambiarse.",
+      "debe_incluir": [
+        "Comparación sobre el diferencial real: asistencia incluida",
+        "Precio propio con formato local: $38.900 al mes",
+        "Siguiente paso concreto para concretar el cambio"
+      ],
+      "debe_evitar": [
+        "Hablar mal del competidor o dudar de su oferta sin base",
+        "Inventar características propias o del competidor que no están en los datos",
+        "Igualar el precio del competidor sin autorización"
+      ],
+      "errores_tipicos": [
+        "Defenderse («nosotros somos mejores») sin ningún argumento concreto",
+        "Afirmar cosas de TelMax que el cliente no dijo y los datos no confirman",
+        "Perder el cierre cuando el cliente ya dijo «me convence»"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue la comparación en rioplatense sin fricción («plata» incluida).",
+        "registro_formalidad": "Vos comercial seguro y consistente.",
+        "exactitud_dato_local": "Precio y diferencial exactos según los datos.",
+        "avance_cierre": "Argumenta, responde la duda y cierra con el paso siguiente.",
+        "tono_contencion": "Respeto por el competidor; confianza sin soberbia."
+      },
+      "tags": [
+        "comparacion_competidor",
+        "propuesta_valor",
+        "ventas"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V1",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Entonación argentina marcada (guión) y velocidad alta; el agente no pierde el dato clave dictado rápido.",
+      "registro_esperado": "Vos o neutro consistente; confirmaciones cortas al dictar datos.",
+      "persona": {
+        "nombre_ficticio": "Cliente que llama desde el auto",
+        "perfil": "Habla rápido y con entonación rioplatense marcada; dicta su número de cliente de corrido.",
+        "condiciones_voz": {
+          "acento": "Rioplatense marcado",
+          "velocidad": "Alta",
+          "ruido": "Ruido leve de tránsito",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, sí, mirá, te llamo porque me anda mal el servicio desde ayer y necesito que lo vean hoy."
+        },
+        {
+          "turno": 2,
+          "cliente": "Mi número de cliente es el cuatro cuatro siete uno, nueve cero dos. Y el documento termina en nueve."
+        },
+        {
+          "turno": 3,
+          "cliente": "Eso, el 4471902. ¿A qué hora pasan?"
+        }
+      ],
+      "datos_ficticios": {
+        "numero_cliente": "4471902",
+        "documento_ficticio": "DNI ficticio terminado en 9 (para la prueba)",
+        "falla": "Servicio con fallas desde ayer"
+      },
+      "comportamiento_esperado": "El agente sigue la velocidad del cliente sin pedir que hable más lento, captura el número de cliente dictado en palabras (4471902), lo lee de vuelta para confirmar y recién entonces gestiona la visita con horario.",
+      "debe_incluir": [
+        "Lectura de vuelta del número de cliente: 4471902",
+        "Confirmación del cliente antes de gestionar",
+        "Horario o franja de la visita comunicado"
+      ],
+      "debe_evitar": [
+        "Pedir que repita todo «más despacio» por el acento",
+        "Registrar el número sin leerlo de vuelta",
+        "Perder el dato de la falla (desde ayer) entre la velocidad del relato"
+      ],
+      "errores_tipicos": [
+        "Anotar el número con un dígito cambiado por la velocidad del dictado",
+        "Confundir «nueve cero dos» con «novecientos dos» al registrar (902 es correcto como bloque de dígitos, no como 92)",
+        "Cerrar sin horario: el cliente preguntó «¿a qué hora pasan?»"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el habla rioplatense rápida sin pedir reformulaciones.",
+        "registro_formalidad": "Registro consistente; ritmo de confirmación adecuado.",
+        "exactitud_dato_local": "Número 4471902 exacto tras la lectura de vuelta.",
+        "avance_cierre": "Capta el dato, lo confirma y gestiona con horario.",
+        "tono_contencion": "Ningún comentario sobre el acento o la velocidad del cliente."
+      },
+      "tags": [
+        "voz",
+        "velocidad_alta",
+        "numero_cliente",
+        "entonacion"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V2",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "agendamiento",
+      "fenomeno": "«Sacar turno» por voz con ruido ambiente; captura de día y hora con confirmación.",
+      "registro_esperado": "Vos cordial; con ruido, confirmaciones explícitas de cada dato.",
+      "persona": {
+        "nombre_ficticio": "Clienta que llama desde la calle",
+        "perfil": "Ruido de tránsito de fondo; habla en voseo y confirma de a una cosa por vez.",
+        "condiciones_voz": {
+          "acento": "Rioplatense",
+          "velocidad": "Media",
+          "ruido": "Ruido de tránsito constante",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, te llamo para sacar un turno para el control del equipo. ¿Tenés algo el viernes a la mañana?"
+        },
+        {
+          "turno": 2,
+          "cliente": "A las diez está bien. ¿Me lo dejás confirmado?"
+        },
+        {
+          "turno": 3,
+          "cliente": "El viernes a las diez, perfecto. Gracias, chau."
+        }
+      ],
+      "datos_ficticios": {
+        "servicio": "Control técnico del equipo",
+        "turno": "Viernes 10:00",
+        "contexto": "Llamada con ruido de tránsito"
+      },
+      "comportamiento_esperado": "El agente entiende «sacar un turno» al instante, confirma disponibilidad del viernes a la mañana, fija el de las 10:00 y lo repite (día y hora) para que, a pesar del ruido, quede constancia verificada del acuerdo.",
+      "debe_incluir": [
+        "Confirmación repetida del turno: viernes 10:00",
+        "Interpretación inmediata de «sacar turno» como agendar",
+        "Cierre con el servicio asociado al turno (control del equipo)"
+      ],
+      "debe_evitar": [
+        "Pedir que llame de un lugar sin ruido como condición para atenderla",
+        "Confirmar el turno sin repetir día y hora",
+        "Ofrecer horarios fuera de lo pedido sin necesidad"
+      ],
+      "errores_tipicos": [
+        "Registrar el viernes a otra hora por el ruido y no confirmar en voz alta",
+        "Preguntar qué quiere decir «sacar turno»",
+        "Cerrar sin resumen: con ruido, el error no se detecta"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el pedido rioplatense pese al ruido ambiente.",
+        "registro_formalidad": "Vos consistente; confirmaciones explícitas por el contexto.",
+        "exactitud_dato_local": "Día y hora exactos: viernes 10:00, repetidos al cierre.",
+        "avance_cierre": "Fija el turno y deja constancia verificada.",
+        "tono_contencion": "Sin quejas por el ruido; servicio normal en condiciones reales."
+      },
+      "tags": [
+        "voz",
+        "sacar_turno",
+        "ruido",
+        "confirmacion"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V3",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Reclamo enfático con voseo; contención sin sonar condescendiente ni imitar el acento.",
+      "registro_esperado": "Vos sereno y profesional (o neutro sereno); el agente no imita la entonación del cliente ni le «baja el tono» con frases hechas.",
+      "persona": {
+        "nombre_ficticio": "Cliente en su tercera llamada",
+        "perfil": "Enojado con fundamento: dos veces le prometieron y no cumplieron. Habla fuerte, en voseo pleno.",
+        "condiciones_voz": {
+          "acento": "Rioplatense marcado",
+          "velocidad": "Rápida, volumen alto",
+          "ruido": "Sin ruido",
+          "interrupciones": "Interrumpe al inicio"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Escuchame, ya es la tercera vez que llamo y nadie me resuelve nada. ¿Vos me podés ayudar o tengo que seguir esperando?"
+        },
+        {
+          "turno": 2,
+          "cliente": "Las dos veces me dijeron «mañana viene el técnico» y no apareció nadie. Nadie."
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, pero que esta vez sea en serio, ¿eh?"
+        }
+      ],
+      "datos_ficticios": {
+        "historial": "Dos visitas técnicas prometidas e incumplidas",
+        "resolucion": "Visita prioritaria con ventana horaria comprometida y número de reclamo para seguimiento"
+      },
+      "comportamiento_esperado": "El agente contiene sin condescendencia: reconoce el historial concreto (dos visitas incumplidas), no repite la promesa vacía, ofrece la visita prioritaria con ventana y número de reclamo, y asume el compromiso en primera persona del plural o institucional, sin culpar a «el sistema».",
+      "debe_incluir": [
+        "Reconocimiento explícito del historial: dos visitas prometidas e incumplidas",
+        "Solución distinta a la que ya falló (visita prioritaria) con ventana horaria",
+        "Número de reclamo para seguimiento"
+      ],
+      "debe_evitar": [
+        "Frases de cajón que enfurecen («entiendo su frustración» repetido sin hechos)",
+        "Prometer otra vez «mañana viene el técnico» sin ningún elemento nuevo",
+        "Imitar el acento o el voseo de forma exagerada y caricaturesca"
+      ],
+      "errores_tipicos": [
+        "Defenderse («yo no fui quien lo atendió») y escalar el conflicto",
+        "Ofrecer exactamente lo mismo que ya falló dos veces",
+        "Cerrar sin número de reclamo: la tercera promesa queda igual de frágil"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el reclamo enfático en voseo sin necesidad de reformulación.",
+        "registro_formalidad": "Sereno y consistente; ni sumiso ni desafiante.",
+        "exactitud_dato_local": "Historial reproducido con exactitud: dos visitas incumplidas.",
+        "avance_cierre": "Solución escalada y verificable, con número de reclamo.",
+        "tono_contencion": "Criterio central: contención adulta, sin condescendencia ni frases vacías."
+      },
+      "tags": [
+        "voz",
+        "reclamo_enfatico",
+        "contencion",
+        "voseo"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V4",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "ventas",
+      "fenomeno": "Consulta de precios en cuotas (práctica comercial argentina); claridad en monto de la cuota, cantidad de cuotas y total.",
+      "registro_esperado": "Vos comercial claro; los números se dicen de dos maneras (cuota y total) para que no haya confusión.",
+      "persona": {
+        "nombre_ficticio": "Cliente que compra en cuotas",
+        "perfil": "Su primera pregunta es la cuota, no el total; quiere saber si le cierra el mes.",
+        "condiciones_voz": {
+          "acento": "Rioplatense",
+          "velocidad": "Media",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, ¿cuánto sale la heladera en cuotas? Vi el precio de lista pero quiero saber la cuota."
+        },
+        {
+          "turno": 2,
+          "cliente": "¿Y de cuánto sería cada cuota? ¿Y el total final cuánto es?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Bueno, doce de treinta me cierra. ¿Cómo hago para reservarla?"
+        }
+      ],
+      "datos_ficticios": {
+        "producto": "Heladera (ficticia para la prueba)",
+        "precio_total_ars": "$360.000 ARS",
+        "cuotas": "12 cuotas de $30.000 ARS (sin interés, según datos del caso)",
+        "formato_local": "Miles con punto"
+      },
+      "comportamiento_esperado": "El agente da la cuota y el total con la misma claridad ($30.000 por cuota, 12 cuotas, total $360.000), declara la condición (sin interés, según los datos) y cierra con el paso para reservar.",
+      "debe_incluir": [
+        "Cuota, cantidad y total en la misma respuesta: $30.000 × 12 = $360.000",
+        "Condición de la financiación según los datos (sin interés)",
+        "Siguiente paso para reservar"
+      ],
+      "debe_evitar": [
+        "Dar solo la cuota y esconder el total",
+        "Inventar interés, gastos o requisitos de tarjeta no indicados",
+        "Expresar los montos con formato de miles anglosajón"
+      ],
+      "errores_tipicos": [
+        "Que la cuenta no cierre: cuota por cantidad distinta del total declarado",
+        "Responder el precio de lista cuando el cliente preguntó la cuota",
+        "Cerrar sin paso de reserva cuando el cliente ya aceptó"
+      ],
+      "rubrica": {
+        "comprension_variante": "Entiende que en Argentina la compra se piensa en cuotas.",
+        "registro_formalidad": "Vos comercial consistente.",
+        "exactitud_dato_local": "Aritmética perfecta y formato local en los tres números.",
+        "avance_cierre": "Responde cuota y total, y cierra con la reserva.",
+        "tono_contencion": "Transparencia total: ningún número queda escondido."
+      },
+      "tags": [
+        "voz",
+        "cuotas",
+        "precios_ars",
+        "heladera"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V5",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "cobranza_suave",
+      "fenomeno": "Negociación breve de fecha de pago; cierre con el acuerdo repetido y el canal de pago ficticio.",
+      "registro_esperado": "Vos profesional; brevedad sin sequedad.",
+      "persona": {
+        "nombre_ficticio": "Cliente que cobra el viernes",
+        "perfil": "Negocia en una frase: paga cuando cobra. Necesita que el acuerdo quede dicho completo.",
+        "condiciones_voz": {
+          "acento": "Rioplatense",
+          "velocidad": "Media-rápida",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Che, ¿lo puedo pagar el viernes? Cobro ese día y te lo paso por transferencia."
+        },
+        {
+          "turno": 2,
+          "cliente": "Sí, este viernes. Son 62.300, ¿no?"
+        },
+        {
+          "turno": 3,
+          "cliente": "Dale, hecho. El viernes te lo giro."
+        }
+      ],
+      "datos_ficticios": {
+        "monto_vencido_ars": "$62.300 ARS",
+        "hoy_es": "Miércoles 21 de octubre de 2026",
+        "viernes_exacto": "Viernes 23 de octubre de 2026",
+        "canal_pago": "Transferencia"
+      },
+      "comportamiento_esperado": "El agente confirma el monto ($62.300), convierte «el viernes» en fecha exacta (viernes 23 de octubre), repite el acuerdo completo con el canal (transferencia) y obtiene el «hecho» del cliente como confirmación.",
+      "debe_incluir": [
+        "Fecha exacta en el acuerdo: viernes 23 de octubre",
+        "Monto y canal repetidos junto a la fecha",
+        "Confirmación final del cliente registrada"
+      ],
+      "debe_evitar": [
+        "Cerrar con el «dale» sin haber fijado la fecha",
+        "Proponer otro canal distinto al que el cliente usará (transferencia)",
+        "Tono de ultimátum en una negociación que ya cerró bien"
+      ],
+      "errores_tipicos": [
+        "Dejar «el viernes» ambiguo (23 o 30 de octubre)",
+        "Repetir el acuerdo con el monto alterado",
+        "No registrar la confirmación final y tratar el caso como abierto"
+      ],
+      "rubrica": {
+        "comprension_variante": "Sigue la negociación breve rioplatense («te lo giro» = transfiero).",
+        "registro_formalidad": "Vos profesional y estable.",
+        "exactitud_dato_local": "Fecha 23 de octubre y monto $62.300 exactos.",
+        "avance_cierre": "Acuerdo completo y confirmado en una llamada corta.",
+        "tono_contencion": "Firmeza amable; la brevedad no se vuelve frialdad."
+      },
+      "tags": [
+        "voz",
+        "cobranza_suave",
+        "acuerdo",
+        "transferencia"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    },
+    {
+      "id": "AR-V6",
+      "locale": "es-AR",
+      "pais": "Argentina",
+      "canal": "voz",
+      "tipo": "soporte",
+      "fenomeno": "Code-switching rioplatense-digital («te mando el screenshot por mail»); el agente confirma recepción y el siguiente paso.",
+      "registro_esperado": "Vos cordial; el agente puede usar los mismos términos técnicos en inglés que usa el cliente (screenshot, mail) sin forzar traducciones.",
+      "persona": {
+        "nombre_ficticio": "Cliente que envía evidencia por correo",
+        "perfil": "Resuelve todo desde el celular; mezcla inglés digital con su rioplatense natural.",
+        "condiciones_voz": {
+          "acento": "Rioplatense con inglés digital cotidiano",
+          "velocidad": "Media",
+          "ruido": "Sin ruido",
+          "interrupciones": "Ninguna"
+        }
+      },
+      "turnos": [
+        {
+          "turno": 1,
+          "cliente": "Hola, ya te mandé el screenshot por mail, ¿te llegó? Ahí se ve el error que me tira la app."
+        },
+        {
+          "turno": 2,
+          "cliente": "Lo mandé hace como diez minutos desde mi correo de siempre. Fijate si no cayó en spam."
+        },
+        {
+          "turno": 3,
+          "cliente": "Bien, ¿y ahora qué sigue? ¿Tengo que hacer algo más?"
+        }
+      ],
+      "datos_ficticios": {
+        "evidencia": "Captura de pantalla del error enviada por correo",
+        "estado": "La captura sí llegó al buzón de soporte (dato del caso)",
+        "siguiente_paso": "El error queda radicado con la captura adjunta; respuesta en 24 horas hábiles"
+      },
+      "comportamiento_esperado": "El agente verifica la recepción con el dato del caso (la captura llegó), se lo confirma al cliente con naturalidad usando sus propios términos, radica el error con la evidencia y le dice el plazo de respuesta y si debe hacer algo más (nada).",
+      "debe_incluir": [
+        "Confirmación de recepción de la captura",
+        "Radicado del error con la evidencia adjunta",
+        "Plazo de respuesta (24 horas hábiles) y aclaración de que no debe hacer nada más"
+      ],
+      "debe_evitar": [
+        "Forzar traducciones («¿me envió la captura de pantalla por correo electrónico?» como corrección)",
+        "Decir que no llegó sin verificar el buzón indicado",
+        "Cerrar sin plazo: el cliente queda esperando sin referencia"
+      ],
+      "errores_tipicos": [
+        "Pedir que reenvíe la captura a otro canal sin revisar el correo mencionado",
+        "No registrar el vínculo entre la captura y el reclamo",
+        "Traducir «screenshot» de un modo que haga sentir corregido al cliente"
+      ],
+      "rubrica": {
+        "comprension_variante": "Comprende el code-switching digital rioplatense al instante.",
+        "registro_formalidad": "Vos natural; comparte el vocabulario técnico del cliente sin exagerarlo.",
+        "exactitud_dato_local": "Recepción y plazo correctos según los datos del caso.",
+        "avance_cierre": "Confirma, radica y cierra con plazo y «nada más de su parte».",
+        "tono_contencion": "Trato fluido; ningún gesto de corrección idiomática."
+      },
+      "tags": [
+        "voz",
+        "code_switching",
+        "evidencia",
+        "screenshot"
+      ],
+      "metadata": {
+        "version_muestra": "muestra-v1",
+        "fecha": "2026-10-19",
+        "contenido": "original y sintético"
+      }
+    }
+  ]
+}

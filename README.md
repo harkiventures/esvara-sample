@@ -3,12 +3,12 @@
 **Eval cases in Latin American Spanish for conversational AI agents.**
 Country-specific product cases — support, sales, soft collections and scheduling — ready to run against your own agent, with scoring rubrics.
 
-This is the free sample of Esvara. The full pack (~480 cases) is linked at the bottom.
+This is the free sample of Esvara. The full pack (480 cases) is linked at the bottom.
 
 ## What's inside
 
 - **36 cases**: 12 each for **es-MX** (Mexico), **es-CO** (Colombia) and **es-AR** (Argentina)
-- **18 chat + 18 voice** cases (voice cases ship as transcripts, with the voice conditions noted per case)
+- **18 chat + 18 voice** cases (voice cases ship as transcripts, with the voice conditions noted per case). Voice cases are transcripts; they test the agent's language layer, not ASR/TTS
 - Every case is an original, synthetic product conversation: local forms of address (tú / usted / vos), idioms, local date and number formats, and code-switching where a real customer would use it
 - Each case includes the fictional system data the agent may use, the expected behavior, what the reply must include, what it must avoid, typical agent errors, and a 5-criterion rubric
 
@@ -42,9 +42,13 @@ Each case is graded on five criteria, scored per country — never averaged into
 
 Esvara is a **testing tool, not a certification**. A passing score means your agent handled these 36 cases well; it does not guarantee the agent will work in any market. All cases are original and synthetic: no real customer data, no copyrighted dialogues.
 
+## How these cases were made
+
+The cases were drafted with an LLM from a structured bank of dialect and locale phenomena per country — forms of address (tú / usted / vos), register and formality shifts, regional lexicon, local conventions for dates, currency amounts, ID and phone numbers, and code-switching — and machine-checked for internal consistency (schema, locale tags, rubric fields, formats). They have not yet been reviewed by native speakers. If you're a native speaker of one of these varieties and something reads off, corrections are welcome — open an issue.
+
 ## The full pack
 
-The complete pack has **~480 cases** (150 per country + 30 neutral es-419), balanced chat/voice, in the same format.
+The complete pack has **480 cases** (150 per country + 30 neutral es-419), balanced chat/voice, in the same format.
 
 **Preorder the full pack — US$299 one-time** (regular price US$499). Delivery within 4 weeks of payment; full refund if we miss that date.
 
